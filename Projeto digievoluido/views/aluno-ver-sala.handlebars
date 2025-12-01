@@ -1,0 +1,215 @@
+{{! views/aluno-ver-sala.handlebars - Visão dos Questionários da Sala para o Aluno }}
+
+<style>
+    :root {
+        --primary-color: #00796B; /* Verde Principal */
+        --secondary-color: #FFC107; /* Amarelo/Laranja de Destaque */
+        --success-color: #28A745; /* Verde para Sucesso/Concluído */
+        --info-color: #17A2B8; /* Azul para Pendente/Disponível */
+        --background-color: #F8F9FA;
+        --card-bg: #FFFFFF;
+        --text-color: #333333;
+        --light-text: #6C757D;
+    }
+    
+    .content-wrapper-aluno-sala {
+        padding: 40px 30px;
+        max-width: 900px;
+        margin: 0 auto;
+        box-sizing: border-box;
+    }
+
+    /* Header da Sala para o Aluno */
+    .aluno-sala-header {
+        background-color: var(--card-bg);
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        margin-bottom: 40px;
+        border-left: 6px solid var(--secondary-color);
+    }
+    .aluno-sala-title {
+        font-size: 2em;
+        color: var(--primary-color);
+        font-weight: 700;
+        margin-bottom: 5px;
+        display: flex;
+        align-items: center;
+    }
+    .aluno-sala-title i {
+        margin-right: 15px;
+        color: var(--secondary-color);
+    }
+    .aluno-sala-info {
+        font-size: 1em;
+        color: var(--light-text);
+        margin-left: 50px;
+    }
+
+    /* Card de Questionários */
+    .questionarios-card {
+        background: var(--card-bg);
+        border-radius: 12px;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+        padding: 30px;
+    }
+    .questionarios-card-title {
+        font-size: 1.5em;
+        color: var(--text-color);
+        font-weight: 600;
+        margin-bottom: 25px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #eee;
+        display: flex;
+        align-items: center;
+    }
+
+    /* Lista de Questionários */
+    .quest-aluno-list {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+    .quest-aluno-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px;
+        border: 1px solid #E0E0E0;
+        border-radius: 8px;
+        transition: box-shadow 0.3s;
+    }
+    .quest-aluno-item:hover {
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+    .quest-aluno-details {
+        flex-grow: 1;
+    }
+    .quest-aluno-name {
+        font-weight: 700;
+        font-size: 1.2em;
+        color: var(--text-color);
+        margin-bottom: 5px;
+    }
+    .quest-aluno-meta {
+        font-size: 0.9em;
+        color: var(--light-text);
+    }
+
+    /* Status e Botões */
+    .status-badge {
+        font-weight: 700;
+        padding: 5px 10px;
+        border-radius: 4px;
+        font-size: 0.85em;
+        margin-right: 15px;
+    }
+    .status-concluido {
+        background-color: #D4EDDA;
+        color: var(--success-color);
+    }
+    .status-disponivel {
+        background-color: #D6ECF0;
+        color: var(--info-color);
+    }
+    .status-aguardando {
+        background-color: #FFF3CD;
+        color: #856404;
+    }
+    
+    .btn-action-aluno {
+        padding: 10px 20px;
+        border-radius: 6px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: opacity 0.3s;
+        display: inline-flex;
+        align-items: center;
+    }
+    .btn-action-aluno i {
+        margin-right: 8px;
+    }
+    .btn-start {
+        background-color: var(--info-color);
+        color: white;
+    }
+    .btn-start:hover {
+        background-color: #1193a7;
+    }
+    .btn-results {
+        background-color: var(--success-color);
+        color: white;
+    }
+    .btn-results:hover {
+        background-color: #218838;
+    }
+    .btn-disabled {
+        background-color: #E9ECEF;
+        color: #ADB5BD;
+        cursor: not-allowed;
+    }
+
+</style>
+
+<div class="content-wrapper-aluno-sala">
+
+    <div class="aluno-sala-header">
+        <h1 class="aluno-sala-title">
+            <i class="fas fa-book-reader"></i> Sala de Aula: {{sala.nome}}
+        </h1>
+        <p class="aluno-sala-info">Professor(a): {{professor.nome}}</p>
+        <p class="aluno-sala-info">{{sala.descricao}}</p>
+    </div>
+
+    <div class="questionarios-card">
+        <h3 class="questionarios-card-title">
+            <i class="fas fa-list-alt" style="margin-right: 10px;"></i> Questionários Disponíveis
+        </h3>
+
+        {{#if hasQuestionarios}}
+            <div class="quest-aluno-list">
+                {{#each questionarios}}
+                    <div class="quest-aluno-item">
+                        <div class="quest-aluno-details">
+                            <span class="quest-aluno-name">{{nome}}</span>
+                            <p class="quest-aluno-meta">Criado em: {{data_criacao_formatada}}</p>
+                        </div>
+                        
+                        {{!-- Lógica de Status (Precisa vir do Controller) --}}
+                        <div class="quest-aluno-status-action">
+                            {{#if concluido}}
+                                <span class="status-badge status-concluido">CONCLUÍDO</span>
+                                <a href="/questionario/{{id}}/minhas-notas" class="btn-action-aluno btn-results">
+                                    <i class="fas fa-chart-bar"></i> Ver Nota
+                                </a>
+                            {{else}}
+                                {{#if ativo}}
+                                    <span class="status-badge status-disponivel">DISPONÍVEL</span>
+                                    <a href="/questionario/{{id}}/iniciar" class="btn-action-aluno btn-start">
+                                        <i class="fas fa-play"></i> Iniciar Teste
+                                    </a>
+                                {{else}}
+                                    <span class="status-badge status-aguardando">AGUARDANDO ATIVAÇÃO</span>
+                                    <span class="btn-action-aluno btn-disabled">
+                                        <i class="fas fa-lock"></i> Indisponível
+                                    </span>
+                                {{/if}}
+                            {{/if}}
+                        </div>
+                    </div>
+                {{/each}}
+            </div>
+        {{else}}
+            <div class="no-content-box">
+                <i class="fas fa-box-open icon-no-content"></i>
+                <p>O professor ainda não lançou questionários nesta sala.</p>
+                <p class="no-content-message-sub">Aguarde a ativação de novas provas.</p>
+            </div>
+        {{/if}}
+    </div>
+</div>
+</div>
+<div class="full-width-footer-bar">
+<p class="page-footer-contact">Contate o Suporte do Site</p>
+<p class="developer-info-bar">Você acessou como Aluno(a) | Desenvolvido por Elias Manoel e Lucca Pimenta</p>
+</div>

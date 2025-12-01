@@ -1,0 +1,19 @@
+{{! views/partials/footer.handlebars - Partial de Rodapé Comum }}
+{{! ------------------------------------------------------------------------------------------------------- }}
+{{! OBJETIVO: Estrutura padrão de rodapé para todas as páginas. }}
+{{! ------------------------------------------------------------------------------------------------------- }}
+<footer class="main-footer">
+    {{! Variável Handlebars para exibir o nome formatado do usuário logado. }}
+    <p>Você acessou como <span class="user-info-footer">{{usuarioNomeFormatado}}</span></p>
+    
+    {{! Informação fixa do desenvolvedor. }}
+    <p>Desenvolvido por Elias Manoel e Lucca Pimenta</p>
+</footer>
+
+{{! ------------------------------------------------------------------------------------------------------- }}
+{{! STATUS DE IMPLEMENTAÇÃO: }}
+{{! FRONT-END (Handlebars): Completo (Interface pronta). }}
+{{! BACK-END (app.js/BD): 
+{{!    - FALTA: A variável 'usuarioNomeFormatado' deve ser populada em TODAS as rotas (app.js) 
+{{!             com base nos dados do usuário armazenados na sessão (após o login). }}
+{{! ------------------------------------------------------------------------------------------------------- }}

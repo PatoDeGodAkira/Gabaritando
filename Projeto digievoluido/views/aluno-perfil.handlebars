@@ -1,0 +1,127 @@
+{{! views/aluno-perfil.handlebars - Perfil do Aluno }}
+
+{{> header }} 
+
+<div class="content-wrapper">
+    <div class="dashboard-layout">
+        
+        {{! --------------------- BARRA LATERAL (Sidebar) --------------------- }}
+        {{> sidebar }} 
+
+        {{! --------------------- CONTEÚDO PRINCIPAL --------------------- }}
+        <div class="main-content-area">
+            
+            <div class="main-content-card form-card-container">
+                
+                <h1 class="page-title">Meu Perfil e Conta</h1>
+                <p class="turma-detalhe-subtitulo">
+                    Gerencie suas informações pessoais e credenciais de acesso.
+                </p>
+                
+                {{! --------------------- FORMULÁRIO DE EDIÇÃO DE PERFIL --------------------- }}
+                <form action="/aluno/perfil/atualizar" method="POST">
+                    
+                    <section class="form-section active">
+                        <h2 class="section-title">Informações Pessoais</h2>
+                        
+                        <div class="form-group">
+                            <label for="nome">Nome Completo</label>
+                            <input type="text" id="nome" name="nome" required 
+                                placeholder="Seu Nome Completo" value="{{nomeCompleto}}">
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email">E-mail (Login)</label>
+                                <input type="email" id="email" name="email" required 
+                                    placeholder="seu@email.com" value="{{email}}">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="matricula">Matrícula</label>
+                                {{! Campo Matrícula: Apenas leitura, não editável pelo usuário. }}
+                                <input type="text" id="matricula" name="matricula" required readonly
+                                    value="{{matricula}}" title="Matrícula não pode ser alterada.">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="turmaPrincipal">Turma Principal (Apenas Visualização)</label>
+                            {{! Campo Turma: Apenas leitura, linkando para a seção de gerenciamento de turmas. }}
+                            <input type="text" id="turmaPrincipal" name="turmaPrincipal" readonly 
+                                value="{{turmaPrincipal}}" title="Gerencie suas turmas na seção 'Minhas Turmas'.">
+                        </div>
+                    </section>
+                    
+                    <div class="form-action-buttons">
+                        {{! Botão de submissão para atualizar os dados pessoais (nome/email). }}
+                        <button type="submit" class="btn-submit">
+                            Salvar Alterações
+                        </button>
+                    </div>
+                </form>
+
+                {{! --------------------- SEÇÃO DE MUDANÇA DE SENHA --------------------- }}
+                <section class="form-section security-section">
+                    <h2 class="section-title">Segurança</h2>
+                    <p>Mantenha sua conta segura. Use uma senha forte.</p>
+                    
+                    <form action="/aluno/perfil/mudar-senha" method="POST">
+                        <div class="form-group">
+                            <label for="senhaAtual">Senha Atual</label>
+                            <input type="password" id="senhaAtual" name="senhaAtual" required 
+                                placeholder="Digite sua senha atual">
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="novaSenha">Nova Senha</label>
+                                <input type="password" id="novaSenha" name="novaSenha" required 
+                                    placeholder="Mínimo 8 caracteres">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="confirmaSenha">Confirmar Nova Senha</label>
+                                <input type="password" id="confirmaSenha" name="confirmaSenha" required 
+                                    placeholder="Repita a nova senha">
+                            </div>
+                        </div>
+                        
+                        <div class="form-action-buttons" style="border-top: none;">
+                            <button type="submit" class="btn-secondary danger-btn">
+                                Mudar Senha
+                            </button>
+                        </div>
+                    </form>
+                </section>
+
+                {{! --------------------- SEÇÃO DE EXCLUSÃO --------------------- }}
+                <section class="form-section danger-zone">
+                    <h2 class="section-title danger-zone-title">Exclusão de Conta</h2>
+                    <p class="text-danger">A exclusão da conta é permanente e não pode ser desfeita.</p>
+                    {{! Botão de exclusão (necessita de modal de confirmação via JS). }}
+                    <button class="btn-danger-link" onclick="alert('Funcionalidade de exclusão de conta.')">Excluir Minha Conta</button>
+                </section>
+                
+            </div>
+            
+        </div>
+    </div>
+</div>
+
+{{! Rodapé Fixo de Canto a Canto }}
+<div class="full-width-footer-bar">
+    <p class="page-footer-contact">Contate o Suporte do Site</p>
+    <p class="developer-info-bar">Você acessou como Aluno(a) | Desenvolvido por Elias Manoel e Lucca Pimenta</p>
+</div>
+
+{{! ------------------------------------------------------------------------------------------------------- }}
+{{! STATUS DE IMPLEMENTAÇÃO: }}
+{{! FRONT-END (Handlebars): Completo (Interface pronta). }}
+{{! CSS: Requer classes de formulário padrão (.form-group, .form-row), além das classes de segurança e exclusão (.security-section, .danger-zone, .danger-zone-title). }}
+{{! BACK-END (app.js/BD): Pendente. 
+    - CRÍTICO: Rota GET (/aluno/perfil) para buscar e injetar os dados do aluno logado (nome, email, matrícula, turma).
+    - CRÍTICO: Rota POST (/aluno/perfil/atualizar) para salvar mudanças de info pessoal.
+    - CRÍTICO: Rota POST (/aluno/perfil/mudar-senha) para processar a troca de senha. }}
+{{! IA/PLN: Nenhuma aplicação direta. }}
+{{! ------------------------------------------------------------------------------------------------------- }}

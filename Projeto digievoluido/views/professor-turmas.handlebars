@@ -1,0 +1,81 @@
+{{! views/professor-turmas.handlebars - Página Minhas Turmas do Professor }}
+{{! ------------------------------------------------------------------------------------------------------- }}
+{{! OBJETIVO: Exibir a lista de turmas que o professor logado possui. É um índice de navegação para a gestão de turmas. }}
+{{! EXEMPLO ESTRUTURAL: Inclui um card de exemplo estrutural (7º Ano - Turma A) para demonstrar o layout. }}
+{{! ------------------------------------------------------------------------------------------------------- }}
+
+{{! Inclui o cabeçalho simplificado do professor. }}
+{{> professor-header }} 
+
+<div class="content-wrapper">
+    <div class="dashboard-layout">
+        <div class="main-content-area">
+            {{! O grande card branco que envolve a lista. }}
+            <div class="main-content-card">
+                
+                <h1 class="page-title">Minhas Turmas</h1>
+                
+                {{! Controles de Busca e Ordenação. O JS para a funcionalidade de busca/sort precisa ser implementado. }}
+                <div class="list-controls">
+                    <div id="divBusca" class="search-box">
+                        <input type="text" id="txtBuscaTurma" placeholder="Buscar turma ou disciplina..."/>
+                        <button id="btnBuscaTurma">🔍</button>
+                    </div>
+                    <div class="sort-control">
+                        <span>Ordenar por nome da turma</span>
+                        <span class="sort-icon">▼</span>
+                    </div>
+                </div>
+
+                <div class="courses-list-wrapper">
+                    
+                    {{! Handlebars Loop: Itera sobre a lista de 'turmas' fornecida pelo app.js. }}
+                    {{! Cada card é um link para os detalhes da turma (/professor/turma/:id). }}
+                    {{#each turmas}}
+                    <a href="/professor/turma/{{this.id}}" class="course-card">
+                        <span class="course-icon-large turma-icon">
+                            {{! Ícone ou iniciais da turma (Ex: 7A, MAT). }}
+                            <span class="initials">{{this.iniciais}}</span>
+                        </span>
+                        <div class="course-details">
+                            <h2 class="course-name">{{this.nome}}</h2>
+                            <p class="course-period">Disciplina: {{this.disciplina}}</p>
+                            <p class="course-info">{{this.alunos_count}} Alunos | {{this.provas_count}} Provas</p>
+                        </div>
+                        {{! Elemento de Ação/Detalhe no canto direito. }}
+                        <span class="course-icon-sum">...</span> 
+                    </a>
+                    {{/each}}
+                    
+                    {{! O card de exemplo deve ser removido quando o BACK-END estiver funcional. }}
+                    <a href="/professor/turma/exemplo" class="course-card">
+                        <span class="course-icon-large turma-icon">
+                            <span class="initials">7A</span>
+                        </span>
+                        <div class="course-details">
+                            <h2 class="course-name">7º Ano - Turma A</h2>
+                            <p class="course-period">Disciplina: Matemática</p>
+                            <p class="course-info">28 Alunos | 12 Provas</p>
+                        </div>
+                        <span class="course-icon-sum">...</span> 
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{{! Rodapé Fixo de Canto a Canto. }}
+<div class="full-width-footer-bar">
+    <p class="page-footer-contact">Contate o Suporte do Site</p>
+    <p class="developer-info-bar">Você acessou como Professor(a) | Desenvolvido por Elias Manoel e Lucca Pimenta</p>
+</div>
+
+{{! ------------------------------------------------------------------------------------------------------- }}
+{{! STATUS DE IMPLEMENTAÇÃO: }}
+{{! FRONT-END (Handlebars): Completo (Interface pronta). 
+{{!    - JS/CSS: A funcionalidade de busca e ordenação é puramente visual e exige implementação JS no front-end. O CSS das classes de card (course-card) é crucial. }}
+{{! BACK-END (app.js/BD): 
+{{!    - CRÍTICO: A rota /professor/turmas precisa consultar o BD para retornar todas as turmas associadas ao professor logado (id_professor_logado).
+{{!    - DADOS: A lista 'turmas' deve incluir dados agregados (alunos_count e provas_count). }}
+{{! ------------------------------------------------------------------------------------------------------- }}

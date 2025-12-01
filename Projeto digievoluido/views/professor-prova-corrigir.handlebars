@@ -1,0 +1,94 @@
+
+{{! views/professor-prova-corrigir.handlebars - Painel de Correção de Prova }}
+{{! ------------------------------------------------------------------------------------------------------- }}
+{{! OBJETIVO: Listar as submissões de prova dos alunos, com status de correção e links para ação. }}
+{{! VARIÁVEIS: provaNome, turmaNome, totalSubmissoes, valorTotal (da prova), submissoes (array). }}
+{{! ------------------------------------------------------------------------------------------------------- }}
+
+{{> professor-header }} 
+
+<div class="content-wrapper">
+    <div class="dashboard-layout">
+        <div class="main-content-area">
+            <div class="main-content-card">
+                
+                <h1 class="page-title">Correção da Prova: {{provaNome}}</h1>
+                <p class="turma-detalhe-subtitulo">Turma: {{turmaNome}} | {{totalSubmissoes}} Respostas Recebidas</p>
+                
+                {{! --------------------- CONTROLES DE BUSCA E FILTRO --------------------- }}
+                <div class="list-controls" style="margin-bottom: 30px;">
+                    <div class="search-box">
+                        {{! O JS precisa ser implementado para filtrar a lista. }}
+                        <input type="text" id="txtBuscaAluno" placeholder="Buscar aluno..."/>
+                        <button id="btnBuscaAluno">🔍</button>
+                    </div>
+                    
+                    {{! O JS precisa ser implementado para filtrar a lista por status. }}
+                    <select class="sort-control status-filter">
+                        <option value="todos">Status: Todos</option>
+                        <option value="nao-corrigido">Não Corrigido (PENDENTE)</option>
+                        <option value="corrigido-ia">Corrigido pela IA</option>
+                        <option value="corrigido-prof">Corrigido pelo Professor</option>
+                    </select>
+                </div>
+                
+                {{! --------------------- LISTA DE SUBMISSÕES DOS ALUNOS (Cards) --------------------- }}
+                <h2 class="section-title">Submissões dos Alunos</h2>
+
+                <div class="courses-list-wrapper">
+                    {{! Loop para cada submissão (resposta) de aluno. }}
+                    {{#each submissoes}}
+                    {{! 'statusClass' define a cor do card (ex: 'status-corrigido-ia', 'status-pendente'). }}
+                    <div class="submission-card {{this.statusClass}}">
+                        <div class="student-info">
+                            <h3 class="student-name">{{this.alunoNome}}</h3>
+                            <p class="submission-date">Enviado em: {{this.dataEnvio}}</p>
+                        </div>
+
+                        <div class="correction-status">
+                            {{! O badge de status usa a mesma classe para cor/estilo. }}
+                            <span class="status-badge status-{{this.statusClass}}">{{this.statusTexto}}</span>
+                            {{#if this.nota}}
+                                <p class="student-grade">Nota: **{{this.nota}} / {{valorTotal}}**</p>
+                            {{/if}}
+                        </div>
+                        
+                        <div class="actions-buttons-container">
+                            {{! Ação principal: Corrigir (link para a tela de inserção/revisão de gabarito). }}
+                            {{#if this.podeCorrigir}}
+                                <a href="/professor/prova/{{../provaId}}/inserir/{{this.alunoId}}" class="btn-action primary">Corrigir Agora</a>
+                            {{else}}
+                                <a href="/professor/prova/{{../provaId}}/detalhe/{{this.alunoId}}" class="btn-action secondary">Ver Detalhes</a>
+                                {{! Se corrigido pela IA, dá a opção de revisão manual. }}
+                                {{#if this.corrigidoIA}}
+                                    <button class="btn-action danger manual-correction-btn">Corrigir Manualmente</button>
+                                {{/if}}
+                            {{/if}}
+                        </div>
+                    </div>
+                    {{/each}}
+                    
+                </div>
+                
+            </div>
+        </div>
+    </div>
+</div>
+
+{{! Rodapé Padrão }}
+<div class="full-width-footer-bar">
+    <p class="page-footer-contact">Contate o Suporte do Site</p>
+    <p class="developer-info-bar">Você acessou como Professor(a) | Desenvolvido por Elias Manoel e Lucca Pimenta</p>
+</div>
+
+---
+
+### Status de Implementação (Painel de Correção)
+
+| Componente | Status | Ação Crítica |
+| :--- | :--- | :--- |
+| **Front-end (Handlebars)** | **Completo** | Interface pronta. |
+| **CSS** | **Crucial** | Necessário implementar estilos para `submission-card`, `status-badge`, e as classes de status condicionais (`status-nao-corrigido`, `status-corrigido-ia`, `status-corrigido-prof`). |
+| **Back-end (App/BD)** | **Crítico** | A rota `/professor/prova/:id/corrigir` precisa buscar a lista `submissoes` no BD. Cada item deve conter o `alunoNome`, `dataEnvio`, `nota`, e os campos lógicos (`statusClass`, `statusTexto`, `podeCorrigir`, `corrigidoIA`) que refletem o estado da correção. |
+| **JS/Funcionalidade** | **Pendente** | É necessário implementar o JavaScript para que a **busca** (`txtBuscaAluno`) e o **filtro** (`status-filter`) realmente filtrem a lista de cards dinamicamente, sem recarregar a página (via AJAX/DOM manipulation). |
+

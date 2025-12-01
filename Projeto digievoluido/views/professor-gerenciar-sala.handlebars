@@ -1,0 +1,274 @@
+{{! views/professor-gerenciar-sala.handlebars - Dashboard de Gerenciamento da Sala para o Professor }}
+
+<style>
+    :root {
+        --primary-color: #00796B; /* Verde Principal */
+        --secondary-color: #FFC107; /* Amarelo/Laranja de Destaque */
+        --danger-color: #D32F2F; /* Vermelho para Ações de Risco */
+        --background-color: #F8F9FA;
+        --card-bg: #FFFFFF;
+        --text-color: #333333;
+        --light-text: #6C757D;
+    }
+
+    body {
+        font-family: 'Poppins', sans-serif;
+        background-color: var(--background-color);
+        color: var(--text-color);
+    }
+    .content-wrapper-sala {
+        padding: 40px 30px;
+        max-width: 1200px;
+        margin: 0 auto;
+        box-sizing: border-box;
+    }
+
+    /* Header da Sala */
+    .sala-header {
+        background-color: var(--card-bg);
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        margin-bottom: 40px;
+        border-left: 6px solid var(--primary-color);
+    }
+    .sala-title {
+        font-size: 2.2em;
+        color: var(--primary-color);
+        font-weight: 700;
+        margin-bottom: 5px;
+        display: flex;
+        align-items: center;
+    }
+    .sala-title i {
+        margin-right: 15px;
+        color: var(--secondary-color);
+    }
+    .sala-info {
+        font-size: 1.1em;
+        color: var(--light-text);
+        margin-left: 50px;
+    }
+    .sala-code-display {
+        background-color: #FFEBEE;
+        color: var(--danger-color);
+        padding: 5px 10px;
+        border-radius: 6px;
+        font-weight: 700;
+        margin-left: 15px;
+    }
+
+    /* Grid de Gerenciamento */
+    .management-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr; /* Lista de questionários maior que a de alunos */
+        gap: 30px;
+    }
+    @media (max-width: 992px) {
+        .management-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    /* Cards e Listas */
+    .card {
+        background: var(--card-bg);
+        border-radius: 12px;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+        padding: 30px;
+        min-height: 400px; /* Garante altura mínima */
+    }
+    .card-title {
+        font-size: 1.5em;
+        color: var(--text-color);
+        font-weight: 600;
+        margin-bottom: 25px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #eee;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    /* Lista de Questionários (Provas) */
+    .questionario-list {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+    .questionario-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px;
+        border: 1px solid #E0E0E0;
+        border-radius: 8px;
+        transition: background-color 0.3s;
+    }
+    .questionario-item:hover {
+        background-color: #F0F5F5;
+    }
+    .quest-details .quest-name {
+        font-weight: 600;
+        font-size: 1.1em;
+        color: var(--text-color);
+        margin-bottom: 5px;
+    }
+    .quest-details .quest-date {
+        font-size: 0.85em;
+        color: var(--light-text);
+    }
+
+    /* Ações */
+    .btn-action {
+        background-color: var(--secondary-color);
+        color: var(--text-color);
+        padding: 8px 15px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-size: 0.9em;
+        font-weight: 600;
+        transition: background-color 0.3s;
+        display: inline-flex;
+        align-items: center;
+    }
+    .btn-action i {
+        margin-right: 5px;
+    }
+    .btn-primary-small {
+        background-color: var(--primary-color);
+        color: white;
+        padding: 8px 15px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    /* Lista de Alunos */
+    .aluno-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+    .aluno-item {
+        display: flex;
+        align-items: center;
+        padding: 10px;
+        border-bottom: 1px solid #F0F0F0;
+    }
+    .aluno-item:last-child {
+        border-bottom: none;
+    }
+    .aluno-icon {
+        background-color: var(--secondary-color);
+        color: var(--text-color);
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 1.1em;
+        margin-right: 15px;
+    }
+    .aluno-name {
+        font-weight: 500;
+    }
+
+    /* No Content Box (Reutilizado) */
+    .no-content-box {
+        text-align: center;
+        padding: 40px 20px;
+        background-color: #F9F9F9;
+        border: 1px dashed #DDD;
+        border-radius: 8px;
+    }
+    .icon-no-content {
+        font-size: 3em;
+        color: var(--light-text);
+        margin-bottom: 15px;
+    }
+</style>
+
+<div class="content-wrapper-sala">
+
+    <div class="sala-header">
+        <h1 class="sala-title">
+            <i class="fas fa-school"></i> Gerenciando Sala: {{sala.nome}}
+            <span class="sala-code-display">CÓDIGO: {{sala.codigo_sala}}</span>
+        </h1>
+        <p class="sala-info">{{sala.descricao}}</p>
+        <p class="sala-info">Criada em: {{sala.data_criacao_formatada}} | Professor: {{professor.nome}}</p>
+    </div>
+
+    <div class="management-grid">
+        
+        {{!-- Painel de Questionários (Provas) --}}
+        <div class="card card-questionarios">
+            <h3 class="card-title">
+                Questionários Lançados ({{questionarios.length}})
+                <a href="/sala/{{sala.id}}/questionario/criar" class="btn-primary-small">
+                    <i class="fas fa-file-signature"></i> Novo Questionário
+                </a>
+            </h3>
+
+            {{#if hasQuestionarios}}
+                <div class="questionario-list">
+                    {{#each questionarios}}
+                        <div class="questionario-item">
+                            <div class="quest-details">
+                                <span class="quest-name">{{nome}}</span>
+                                <span class="quest-date">Criado em: {{data_criacao_formatada}} | Status: 
+                                    {{#if ativo}}
+                                        <span style="color: green; font-weight: bold;">ATIVO</span>
+                                    {{else}}
+                                        <span style="color: var(--danger-color); font-weight: bold;">INATIVO</span>
+                                    {{/if}}
+                                </span>
+                            </div>
+                            <div class="quest-actions">
+                                <a href="/questionario/{{id}}/resultados" class="btn-action">
+                                    <i class="fas fa-poll"></i> Ver Resultados
+                                </a>
+                            </div>
+                        </div>
+                    {{/each}}
+                </div>
+            {{else}}
+                <div class="no-content-box">
+                    <i class="fas fa-exclamation-circle icon-no-content"></i>
+                    <p>Nenhum questionário foi criado para esta sala ainda.</p>
+                    <p class="no-content-message-sub">Clique em "Novo Questionário" para começar.</p>
+                </div>
+            {{/if}}
+        </div>
+
+        {{!-- Painel de Alunos --}}
+        <div class="card card-alunos">
+            <h3 class="card-title">Alunos Matriculados ({{alunos.length}})</h3>
+
+            {{#if hasAlunos}}
+                <div class="aluno-list">
+                    {{#each alunos}}
+                        <div class="aluno-item">
+                            <span class="aluno-icon"><i class="fas fa-user-graduate"></i></span>
+                            <span class="aluno-name">{{nome}}</span>
+                        </div>
+                    {{/each}}
+                </div>
+            {{else}}
+                <div class="no-content-box">
+                    <i class="fas fa-users-slash icon-no-content"></i>
+                    <p>Ainda não há alunos nesta sala.</p>
+                    <p class="no-content-message-sub">Compartilhe o CÓDIGO da sala com seus alunos.</p>
+                </div>
+            {{/if}}
+        </div>
+
+    </div>
+</div>
+</div>
+<div class="full-width-footer-bar">
+<p class="page-footer-contact">Contate o Suporte do Site</p>
+<p class="developer-info-bar">Você acessou como Aluno(a) | Desenvolvido por Elias Manoel e Lucca Pimenta</p>
+</div>

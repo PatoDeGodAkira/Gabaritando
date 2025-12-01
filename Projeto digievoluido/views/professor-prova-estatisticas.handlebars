@@ -1,0 +1,123 @@
+{{! views/professor-prova-estatisticas.handlebars - Estatísticas Detalhadas da Prova }}
+{{! ------------------------------------------------------------------------------------------------------- }}
+{{! OBJETIVO: Exibir a análise de desempenho de uma prova aplicada, tanto geral quanto por questão. }}
+{{! VARIÁVEIS: provaNome, turmaNome, mediaGeral, totalAprovados, questaoMaisErrada, provaId, analiseQuestoes (array). }}
+{{! ------------------------------------------------------------------------------------------------------- }}
+
+{{> professor-header }} 
+
+<div class="content-wrapper">
+    <div class="dashboard-layout">
+        <div class="main-content-area">
+            <div class="main-content-card">
+                
+                <h1 class="page-title">Análise Detalhada da Prova</h1>
+                <p class="turma-detalhe-subtitulo">
+                    Prova: <strong>{{provaNome}}</strong> | Turma: <strong>{{turmaNome}}</strong>
+                </p>
+                
+                {{! --------------------- CARDS DE RESUMO E DESEMPENHO GERAL --------------------- }}
+                <div class="stats-summary-container">
+                    
+                    <div class="stat-card primary">
+                        <span class="stat-icon">📈</span>
+                        <p class="stat-value">{{mediaGeral}}%</p>
+                        <p class="stat-label">Média Geral da Turma</p>
+                    </div>
+
+                    <div class="stat-card secondary">
+                        <span class="stat-icon">🎓</span>
+                        <p class="stat-value">{{totalAprovados}}</p>
+                        <p class="stat-label">Alunos Aprovados (>= 60%)</p>
+                    </div>
+                    
+                    <div class="stat-card tertiary">
+                        <span class="stat-icon">⬇️</span>
+                        {{! O valor deve ser o número da questão, e não o texto. }}
+                        <p class="stat-value">Q{{questaoMaisErrada}}</p>
+                        <p class="stat-label">Questão com Maior Dificuldade</p>
+                    </div>
+
+                    <div class="stat-card quaternary">
+                        <span class="stat-icon">🔔</span>
+                        <p class="stat-value">Ações</p>
+                        <p class="stat-label action-link">
+                            <a href="/professor/prova/{{provaId}}/corrigir">Voltar à Correção</a>
+                        </p>
+                    </div>
+                </div>
+
+                {{! --------------------- GRÁFICO DE DISTRIBUIÇÃO DE NOTAS --------------------- }}
+                <h2 class="section-title">Distribuição de Notas (Histograma)</h2>
+                <div class="chart-container">
+                    <p class="chart-placeholder">
+                        [GRÁFICO DE BARRAS: Distribuição de alunos por faixa de nota (0-20%, 20-40%, etc.)]<br>
+                        *Integração futura com Chart.js/D3.js*
+                    </p>
+                    {{! O elemento <canvas> é onde a biblioteca de gráficos renderizará o histograma. }}
+                    <canvas id="nota-chart"></canvas>
+                </div>
+
+                {{! --------------------- ANÁLISE ITEM A ITEM (QUESTÃO) --------------------- }}
+                <h2 class="section-title item-analysis-title">Análise de Desempenho por Questão</h2>
+
+                <div class="table-responsive">
+                    <table class="item-analysis-table">
+                        <thead>
+                            <tr>
+                                <th>Q.</th>
+                                <th>Gabarito</th>
+                                <th>Acertos</th>
+                                <th>Erros</th>
+                                <th>% Acerto</th>
+                                <th>Opções Marcadas</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {{! Loop para cada questão. }}
+                            {{#each analiseQuestoes}}
+                            <tr>
+                                <td class="item-q-number">{{this.numero}}</td>
+                                <td class="item-gabarito">{{this.gabarito}}</td>
+                                <td>{{this.acertos}}</td>
+                                <td>{{this.erros}}</td>
+                                {{! Estilo condicional para destacar questões difíceis. }}
+                                <td class="item-percent {{#if this.isDificil}}percent-low{{/if}}">{{this.percentAcerto}}%</td>
+                                <td>
+                                    {{! Barras de distribuição de respostas. }}
+                                    <div class="distribution-bar-container">
+                                        {{! Loop para as opções marcadas (A, B, C, D, E). }}
+                                        {{#each this.distribuicao}}
+                                            <span class="dist-bar dist-{{this.opcao}}" style="width: {{this.percent}}%;">
+                                                {{this.opcao}} ({{this.count}})
+                                            </span>
+                                        {{/each}}
+                                    </div>
+                                </td>
+                            </tr>
+                            {{/each}}
+                        </tbody>
+                    </table>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+</div>
+
+{{! Rodapé Padrão }}
+<div class="full-width-footer-bar">
+    <p class="page-footer-contact">Contate o Suporte do Site</p>
+    <p class="developer-info-bar">Você acessou como Professor(a) | Desenvolvido por Elias Manoel e Lucca Pimenta</p>
+</div>
+
+---
+
+### Status de Implementação (Estatísticas da Prova)
+
+| Componente | Status | Ação Crítica |
+| :--- | :--- | :--- |
+| **Front-end (Handlebars)** | **Completo** | Interface pronta, mas puramente visual. |
+| **CSS** | **Crucial** | Necessário implementar estilos para `stats-summary-container`, `item-analysis-table`, e, principalmente, para as **barras de distribuição** (`distribution-bar-container`, `dist-bar`) para que as barras de progresso funcionem visualmente. |
+| **Back-end (App/BD)** | **Crítico** | A rota `/professor/prova/:id/estatisticas` deve realizar múltiplas consultas agregadas no BD para gerar todos os dados: Média, Aprovados, Questão Mais Errada, e a lista `analiseQuestoes` com todos os counts de acertos/erros/distribuição de opções. |
+| **JS/Gráficos** | **Pendente** | É necessário integrar uma biblioteca (ex: **Chart.js**) e usar JavaScript para processar os dados do Handlebars e renderizar o Histograma de Notas (`<canvas id="nota-chart">`). |

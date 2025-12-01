@@ -1,0 +1,88 @@
+{{! views/aluno-responder-prova.handlebars - Formulário de Resposta do Aluno }}
+
+{{> header }} 
+
+<div class="content-wrapper">
+    <div class="dashboard-layout">
+        
+        {{! Sidebar para manter a navegação }}
+        {{> sidebar }} 
+
+        <div class="main-content-area">
+            <div class="main-content-card form-card-container">
+                
+                <h1 class="page-title">Responder Prova</h1>
+                <p class="turma-detalhe-subtitulo">
+                    Prova: <strong>{{provaNome}}</strong> | Disciplina: <strong>{{disciplina}}</strong>
+                </p>
+                <div class="prova-info-box">
+                    <span>⏳ Data Limite: <strong>{{dataLimite}}</strong></span>
+                    <span>📝 {{totalQuestoes}} Questões | Valor: {{valorTotal}} pontos</span>
+                </div>
+                
+                <form id="respostas-aluno-form" action="/aluno/prova/{{provaId}}/submeter" method="POST">
+                    
+                    {{! Campos escondidos necessários para o back-end processar a submissão. }}
+                    <input type="hidden" name="provaId" value="{{provaId}}">
+                    <input type="hidden" name="alunoId" value="{{alunoId}}">
+                    
+                    <h2 class="section-title">Seu Gabarito</h2>
+                    <p class="gabarito-info">
+                        Preencha a letra da alternativa correta (A, B, C, D, E) ou deixe em branco.
+                    </p>
+                    
+                    {{! GRID DE RESPOSTAS: Layout para inserção das respostas. }}
+                    <div class="respostas-grid aluno-grid">
+                        
+                        {{! Loop que itera sobre o array de questões. }}
+                        {{#each questoes}}
+                        <div class="questao-item aluno-questao-item">
+                            <label for="resp_{{this.numero}}" class="questao-label">Q{{this.numero}}</label>
+
+                            {{! Input para a resposta do aluno (entrada livre A-E ou em branco). }}
+                            <div class="resposta-aluno">
+                                <input 
+                                    type="text" 
+                                    id="resp_{{this.numero}}" 
+                                    name="resp_{{this.numero}}" 
+                                    maxlength="1" 
+                                    placeholder="?"
+                                    {{! Valor preenchido se o aluno já salvou um rascunho. }}
+                                    value="{{this.respostaAnterior}}"
+                                    class="resposta-input"
+                                >
+                            </div>
+                        </div>
+                        {{/each}}
+                    </div>
+                    
+                    <div class="form-action-buttons">
+                        {{! O botão "Voltar" serve como um "Salvar Rascunho" implícito. }}
+                        <a href="/aluno/home" class="btn-secondary">Voltar / Salvar Rascunho</a>
+                        {{! Botão que finaliza e submete a prova para correção. }}
+                        <button type="submit" class="btn-submit submit-final-btn">
+                            Finalizar e Enviar Respostas
+                        </button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+{{! Rodapé Fixo de Canto a Canto }}
+<div class="full-width-footer-bar">
+    <p class="page-footer-contact">Contate o Suporte do Site</p>
+    <p class="developer-info-bar">Você acessou como Aluno(a) | Desenvolvido por Elias Manoel e Lucca Pimenta</p>
+</div>
+
+{{! ------------------------------------------------------------------------------------------------------- }}
+{{! STATUS DE IMPLEMENTAÇÃO: }}
+{{! FRONT-END (Handlebars): Completo (Interface pronta). }}
+{{! CSS: Requer classes de grid específicas para o formulário de respostas do aluno (.respostas-grid, .aluno-grid). }}
+{{! BACK-END (app.js/BD): Pendente. 
+    - CRÍTICO: Rota GET (/aluno/prova/:provaId) para carregar os dados da prova e rascunhos anteriores do aluno.
+    - CRÍTICO: Rota POST (/aluno/prova/:provaId/submeter) para salvar as respostas e iniciar o processo de correção (seja manual ou por IA). }}
+{{! IA/PLN: Aplicação indireta. A submissão POST deve, idealmente, ser encaminhada para um serviço de correção automática (IA). }}
+{{! ------------------------------------------------------------------------------------------------------- }}

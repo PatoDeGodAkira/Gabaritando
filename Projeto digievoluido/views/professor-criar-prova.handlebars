@@ -1,0 +1,111 @@
+{{! views/professor-criar-prova.handlebars - Formulário de Criação de Prova em Múltiplas Etapas }}
+
+{{> professor-header }} 
+
+<div class="content-wrapper">
+    <div class="dashboard-layout">
+        <div class="main-content-area">
+            <div class="main-content-card form-card-container">
+                
+                <h1 class="page-title">Criar Novo Gabarito</h1>
+                
+                <form id="create-exam-form" action="/professor/salvar-prova" method="POST">
+                    
+                    {{! ETAPA 1: Informações Básicas da Prova (Inicialmente visível) }}
+                    <section class="form-section active" id="step-1">
+                        <h2 class="section-title">1. Informações Básicas</h2>
+                        
+                        <div class="form-group">
+                            <label for="nomeProva">Nome da Prova / Avaliação</label>
+                            <input type="text" id="nomeProva" name="nomeProva" required placeholder="Ex: Prova Bimestral I - Capítulos 1 e 2">
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="turmaDestino">Turma Destino</label>
+                                {{! Dropdown preenchido pelo array 'turmasDisponiveis' do back-end. }}
+                                <select id="turmaDestino" name="turmaDestino" required>
+                                    <option value="">Selecione a Turma...</option>
+                                    {{#each turmasDisponiveis}}
+                                        <option value="{{this.id}}">{{this.nome}} ({{this.disciplina}})</option>
+                                    {{/each}}
+                                    <option value="102" selected>7º Ano - Turma A (Matemática)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="dataAplicacao">Data de Aplicação</label>
+                                <input type="date" id="dataAplicacao" name="dataAplicacao" required>
+                            </div>
+                        </div>
+
+                        {{! Botão que o JS irá capturar para fazer a transição para a Etapa 2. }}
+                        <button type="button" class="btn-next btn-submit" data-next-step="2">Próximo: Gabarito</button>
+                    </section>
+                    
+                    {{! ETAPA 2: Gabarito e Questões (Inicialmente oculta) }}
+                    <section class="form-section" id="step-2" style="display:none;">
+                        <h2 class="section-title">2. Gabarito e Questões</h2>
+                        
+                        <div class="form-row">
+                             <div class="form-group">
+                                 <label for="numQuestoes">Número de Questões</label>
+                                 {{! A alteração deste campo dispara a regeneração dos inputs de gabarito via JS (criar-prova.js). }}
+                                 <input type="number" id="numQuestoes" name="numQuestoes" min="1" max="100" value="10" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="valorTotal">Valor Total (Pontos)</label>
+                                <input type="number" id="valorTotal" name="valorTotal" min="1" step="0.5" value="10.0" required>
+                            </div>
+                        </div>
+                        
+                        <div id="gabarito-area">
+                            <p class="gabarito-info">Insira abaixo o gabarito (A, B, C, D, E) para cada uma das <span id="q-count">10</span> questões:</p>
+                            
+                            {{! Container onde o JavaScript injeta dinamicamente os inputs (gabarito_1, gabarito_2, etc.). }}
+                            <div class="gabarito-inputs-grid">
+                                {{! Exemplo de estrutura que será clonada/regenerada pelo JS. }}
+                                <div class="gabarito-item">
+                                    <label>Q1</label>
+                                    <input type="text" name="gabarito_1" maxlength="1" required placeholder="A">
+                                </div>
+                                <div class="gabarito-item">
+                                    <label>Q2</label>
+                                    <input type="text" name="gabarito_2" maxlength="1" required placeholder="B">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-action-buttons">
+                            <button type="button" class="btn-back btn-secondary" data-prev-step="1">Voltar</button>
+                            {{! Submissão final do formulário para o back-end. }}
+                            <button type="submit" class="btn-submit">Salvar Gabarito e Concluir</button>
+                        </div>
+                    </section>
+                    
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+{{! Rodapé Fixo de Canto a Canto }}
+<div class="full-width-footer-bar">
+    <p class="page-footer-contact">Contate o Suporte do Site</p>
+    <p class="developer-info-bar">Você acessou como Professor(a) | Desenvolvido por Elias Manoel e Lucca Pimenta</p>
+</div>
+
+{{! Arquivo JS essencial para a navegação das etapas e a geração dinâmica dos campos do gabarito. }}
+<script src="/js/criar-prova.js"></script>
+
+{{! ------------------------------------------------------------------------------------------------------- }}
+{{! STATUS DE IMPLEMENTAÇÃO: }}
+{{! FRONT-END (Handlebars): Completo (Interface pronta). }}
+{{! CSS: Requer classes específicas para o layout multi-etapa (.form-section, .form-row, .gabarito-inputs-grid). }}
+{{! BACK-END (app.js/BD): Pendente. 
+    - CRÍTICO: Rota GET (/professor/criar-prova) para buscar e injetar as turmas disponíveis.
+    - CRÍTICO: Rota POST (/professor/salvar-prova) para receber todos os dados e salvar a nova prova/gabarito no BD. }}
+{{! JS (criar-prova.js): Pendente. Deve controlar a navegação entre etapas e a geração dinâmica dos inputs de gabarito. }}
+{{! IA/PLN: Nenhuma aplicação direta. }}
+{{! ------------------------------------------------------------------------------------------------------- }}

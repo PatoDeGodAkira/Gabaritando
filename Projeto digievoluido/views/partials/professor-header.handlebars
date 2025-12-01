@@ -1,0 +1,37 @@
+{{! views/partials/professor-header.handlebars - Header de Navegação do Professor }}
+{{! ------------------------------------------------------------------------------------------------------- }}
+{{! OBJETIVO: Barra de navegação superior exclusiva para usuários com perfil de Professor. }}
+{{! ------------------------------------------------------------------------------------------------------- }}
+<header class="main-header">
+    <nav class="main-nav">
+        <ul>
+            {{! Logo e link para a Home do Professor. }}
+            <li class="header-logo-container">
+                <img src="/assets/logo-poc.png" alt="Logo" class="logo-img">
+                <a href="/professor" class="logo">GABARITANDO</a>
+            </li>
+            
+            {{! Link direto para o Dashboard principal do Professor. }}
+            <li class="nav-item"><a href="/professor">Home</a></li>
+            
+            {{! Espaçador CSS para alinhar itens de autenticação à direita. }}
+            <li class="nav-spacer"></li> 
+            
+            {{! Link para o Perfil do Professor. }}
+            <li class="profile-avatar-container">
+                <a href="/professor/perfil" class="profile-cycle"><span class="star-icon">★</span></a>
+            </li>
+            
+            {{! Link de Logout. }}
+            <li class="auth-link"><a href="/logout">Logout</a></li>
+        </ul>
+    </nav>
+</header>
+
+{{! ------------------------------------------------------------------------------------------------------- }}
+{{! STATUS DE IMPLEMENTAÇÃO: }}
+{{! FRONT-END (Handlebars): Completo (Interface pronta). }}
+{{! BACK-END (app.js/BD): 
+{{!    - FALTA: As rotas de professor precisam ser protegidas por um middleware de autenticação que verifique se o usuário é professor. 
+{{!    - FALTA: Rota /logout. }}
+{{! ------------------------------------------------------------------------------------------------------- }}

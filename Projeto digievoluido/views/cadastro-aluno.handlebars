@@ -1,0 +1,71 @@
+{{! views/cadastro-aluno.handlebars }}
+<div class="content-wrapper">
+    <div class="page-center-wrapper">
+        <div class="auth-card">
+            <h2 class="form-title">Cadastro Aluno</h2>
+            
+            {{!-- 🔑 BLOCO DE MENSAGENS FLASH (Erro e Sucesso) --}}
+            <div id="flash-messages">
+                {{#if errorMessage}}
+                    <div class="alert alert-danger" role="alert">{{errorMessage}}</div>
+                {{/if}}
+
+                {{#if successMessage}}
+                    <div class="alert alert-success" role="alert">{{successMessage}}</div>
+                {{/if}}
+            </div>
+            {{!-- FIM DO BLOCO DE MENSAGENS --}}
+
+            <form action="/cadastro/aluno" method="POST">
+                <div class="form-field">
+                    <label for="Nome">Nome</label>
+                    <input type="text" class="form-input" name="Nome" required>
+                </div>
+                
+                <div class="form-field">
+                    <label for="Email">Email</label>
+                    <input type="email" class="form-input" name="Email" required>
+                </div>
+                
+                <div class="form-field">
+                    {{!-- 🛑 CORRIGIDO: Agora envia 'CPF' (para o banco) em vez de 'RA' --}}
+                    <label for="CPF">CPF (Identificação Única)</label>
+                    <input type="text" class="form-input" name="CPF" required>
+                </div>
+                
+                <div class="form-field">
+                    <label for="Senha">Senha</label>
+                    <input type="password" class="form-input" name="Senha" required>
+                </div>
+                
+                <div class="form-field checkbox-field">
+                    <input type="checkbox" id="terms" name="terms" required>
+                    <label for="terms" style="display: inline; font-weight: normal;">Aceito os termos e condições</label>
+                </div>
+                
+                <button type="submit" class="btn-submit">Cadastrar-se</button>
+            </form>
+            
+            <hr class="divider">
+            <p class="signup-link">Já tem uma conta? <a href="/login">Login</a></p>
+        </div>
+    </div>
+</div>
+
+{{!-- 🔑 SCRIPT PARA FAZER AS MENSAGENS DESAPARECEREM --}}
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const flashMessages = document.getElementById('flash-messages');
+        
+        // Verifica se há alguma mensagem de erro ou sucesso na tela
+        if (flashMessages && flashMessages.children.length > 0) {
+            // Define um temporizador para limpar o conteúdo após 5 segundos
+            setTimeout(() => {
+                // Remove o conteúdo do contêiner de mensagens
+                flashMessages.innerHTML = ''; 
+                // Se você estiver usando classes de animação (CSS), também pode
+                // adicionar uma classe 'fade-out' aqui antes de remover.
+            }, 5000); // 5000 milissegundos = 5 segundos
+        }
+    });
+</script>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{pageTitle}} | Megadigievoluindo</title>
+<!-- Importação de Fontes e Ícones -->
+<link href="https://www.google.com/search?q=https://fonts.googleapis.com/css2%3Ffamily%3DPoppins:wght%40300%3B400%3B600%3B700%26display%3Dswap" rel="stylesheet">
+<link rel="stylesheet" href="https://www.google.com/search?q=https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+<style>
+:root {
+--primary-color-professor: #9C27B0; /* Roxo /
+--secondary-color-professor: #FFC107; / Amarelo de contraste */
+--text-color: #333333;
+--background-color: #F4F4F9;
+--header-bg: #FFFFFF;
+}
+
+body {
+    font-family: &#39;Poppins&#39;, sans-serif;
+    background-color: var(--background-color);
+    margin: 0;
+    padding: 0;
+    color: var(--text-color);
+}
+
+/* --- Estilo do Cabeçalho/Nav --- */
+.navbar {
+    background-color: var(--header-bg);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.navbar-brand {
+    font-size: 1.5em;
+    font-weight: 700;
+    color: var(--primary-color-professor);
+    text-decoration: none;
+}
+.navbar-brand span {
+    color: var(--secondary-color-professor);
+}
+
+.nav-links a {
+    color: var(--text-color);
+    text-decoration: none;
+    padding: 8px 15px;
+    border-radius: 6px;
+    transition: background-color 0.3s;
+    font-weight: 600;
+    margin-left: 10px;
+}
+.nav-links a:hover {
+    background-color: #eee;
+}
+.nav-links a.active {
+    color: var(--primary-color-professor);
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    font-size: 0.95em;
+}
+.user-info .username {
+    font-weight: 600;
+    color: var(--primary-color-professor);
+    margin-right: 15px;
+}
+.user-info .btn-logout {
+    background-color: var(--danger-color, #DC3545);
+    color: white;
+    padding: 8px 15px;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: background-color 0.3s;
+}
+.user-info .btn-logout:hover {
+    background-color: #C82333;
+}
+
+/* --- Responsividade Básica --- */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        padding: 15px 20px;
+    }
+    .nav-links {
+        margin-top: 10px;
+    }
+    .nav-links a {
+        display: block;
+        margin: 5px 0;
+        text-align: center;
+    }
+    .user-info {
+        margin-top: 10px;
+    }
+}
+
+
+</style>
+
+<!-- Este bloco é necessário para injetar os estilos específicos da página, se houver -->
+
+{{{_sections.css}}}
+
+</head>
+<body>
+
+<header>
+<nav class="navbar">
+<a href="/professor/home" class="navbar-brand">Megadi<span>gital</span></a>
+
+    <div class="nav-links">
+        <a href="/professor/home" class="{{#if isHome}}active{{/if}}">Home</a>
+        <a href="/Minhas_Provas" class="{{#if isProvas}}active{{/if}}">Minhas Provas</a>
+        <a href="/sobre" class="{{#if isSobre}}active{{/if}}">Sobre</a>
+    </div>
+
+    <div class="user-info">
+        <span class="username">Professor(a): {{username}}</span>
+        <a href="/logout" class="btn-logout">Sair</a>
+    </div>
+</nav>
+
+
+</header>
+
+<main class="container">
+<!-- O conteúdo específico da VIEW será injetado aqui -->
+{{{body}}}
+</main>
+
+<!-- Este bloco é necessário para injetar scripts específicos da página -->
+
+{{{_sections.js}}}
+
+</body>
+</html>

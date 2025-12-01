@@ -1,0 +1,55 @@
+{{! views/login.handlebars - Página de Autenticação de Usuário (CORRIGIDA) }}
+
+<div class="content-wrapper">
+    <div class="page-center-wrapper">
+        <div class="auth-card">
+            <h2 class="form-title">Login</h2>
+            
+            {{! 🚨 BLOCO PARA EXIBIR A MENSAGEM DE ERRO (MANTENHA ESTE) 🚨 }}
+            {{#if errorMessage}}
+            <div class="alert alert-danger" style="color: white; background-color: #dc3545; padding: 10px; border-radius: 5px; margin-bottom: 15px; text-align: center;">
+                {{errorMessage}}
+            </div>
+            {{/if}}
+
+            {{! 🟢 BLOCO PARA EXIBIR A MENSAGEM DE SUCESSO 🟢 }}
+            {{#if successMessage}}
+            <div class="alert alert-success" style="color: white; background-color: #28a745; padding: 10px; border-radius: 5px; margin-bottom: 15px; text-align: center;">
+                {{successMessage}}
+            </div>
+            {{/if}}
+            
+            <form action="/login" method="POST">
+                
+                {{! Campo de entrada de e-mail (usado como login) }}
+                <div class="form-field">
+                    <label for="Email">Email</label>
+                    {{!-- 🔑 CORRIGIDO: O atributo name agora é 'Email' (com 'E' maiúsculo) --}}
+                    <input type="email" id="email" name="Email" class="form-input" required>
+                </div>
+                
+                {{! Campo de entrada de senha }}
+                <div class="form-field">
+                    <label for="Senha">Senha</label>
+                    {{!-- 🔑 CORRIGIDO: O atributo name agora é 'Senha' (com 'S' maiúsculo) --}}
+                    <input type="password" id="senha" name="Senha" class="form-input" required>
+                </div>
+                
+                {{! Opções de Lembre-se e link de recuperação de senha }}
+                <div class="form-field" style="display: flex; justify-content: space-between; font-size: 0.9em;">
+                    <label>
+                        <input type="checkbox" name="lembrar" style="accent-color: var(--led-glow-color);">Lembre-se de mim
+                    </label>
+                    <a href="/esqueci-senha">Esqueceu sua senha?</a>
+                </div>
+
+                {{! Botão de Login }}
+                <button type="submit" class="btn-submit">Login</button>
+            </form>
+            
+            <hr class="divider">
+            {{! Link para a página de criação de nova conta }}
+            <p style="text-align: center;">Não tem uma conta? <a href="/Choice">Cadastre-se</a></p>
+        </div>
+    </div>
+</div>

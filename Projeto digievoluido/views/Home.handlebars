@@ -1,0 +1,44 @@
+{{! views/home.handlebars - Landing Page Pública (Não autenticado) }}
+{{! ------------------------------------------------------------------------------------------------------- }}
+{{! OBJETIVO: Tela de apresentação inicial para usuários não logados. Foi uma ideia inicial, e deve ser a rota /. }}
+{{! ------------------------------------------------------------------------------------------------------- }}
+
+{{! Wrapper Principal que ocupa a área central. }}
+<div class="home-container">
+    
+    {{! Faixa Superior: Título principal da aplicação. }}
+    <div class="home-header-band">
+        <div class="home-header-content">
+            <h1 class="welcome-title">
+                Bem Vindo! Ao <span class="app-name">GABARITANDO</span>
+            </h1>
+        </div>
+    </div>
+
+    {{! Conteúdo principal - Texto de Boas-Vindas e chamada para ação. }}
+    <div class="home-content">
+        <div class="welcome-section">
+            <p>
+                Gabaritando é uma plataforma inteligente criada para facilitar a correção, organização e análise de provas escolares. Com ferramentas práticas para professores e uma experiência simples para alunos, nosso sistema usa tecnologia para agilizar o dia a dia escolar da criação do gabarito à visualização das notas, tudo em um só lugar.
+            </p>
+            
+            {{! Botão de CTA (Call to Action) para a página "Sobre" (a ser implementada). }}
+            <a href="/sobre" class="btn-sobre">
+                Venha nos conhecer melhor!
+            </a>
+        </div>
+    </div>
+
+    {{! Imagem de Fundo (Ilustrações) - Posicionada via CSS (Revisar no style.css). }}
+    <img src="/background2.png" alt="Ilustrações de Estudo" class="home-illustration">
+
+</div>
+
+{{! ------------------------------------------------------------------------------------------------------- }}
+{{! STATUS DE IMPLEMENTAÇÃO: }}
+{{! FRONT-END (Handlebars): Completo (Interface pronta). 
+{{!    - CSS: Requer a definição de estilos para 'home-container', 'home-header-band' e o posicionamento da 'home-illustration'. }}
+{{! BACK-END (app.js/BD): 
+{{!    - PENDENTE: Rota /sobre. 
+{{!    - CRÍTICO: A rota principal ('/') deve verificar o status de autenticação (logado?) e o perfil (aluno/professor) para redirecionar para 'aluno-home' ou 'professor-home'. Se não estiver logado, exibe esta landing page. }}
+{{! ------------------------------------------------------------------------------------------------------- }}

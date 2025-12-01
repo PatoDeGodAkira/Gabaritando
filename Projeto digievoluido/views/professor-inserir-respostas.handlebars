@@ -1,0 +1,86 @@
+{{! views/professor-inserir-respostas.handlebars - Formulário de Correção Manual }}
+
+{{> professor-header }} 
+
+<div class="content-wrapper">
+    <div class="dashboard-layout">
+        <div class="main-content-area">
+            <div class="main-content-card form-card-container">
+                
+                <h1 class="page-title">Inserir Respostas</h1>
+                <p class="turma-detalhe-subtitulo">
+                    Prova: <strong>{{provaNome}}</strong> | Turma: <strong>{{turmaNome}}</strong>
+                </p>
+                
+                <h2 class="section-title">Aluno: {{alunoNome}} (Matrícula: {{alunoMatricula}})</h2>
+
+                <form id="respostas-aluno-form" action="/professor/salvar-respostas" method="POST">
+                    
+                    {{! Campos escondidos necessários para o back-end identificar a prova e o aluno. }}
+                    <input type="hidden" name="provaId" value="{{provaId}}">
+                    <input type="hidden" name="alunoId" value="{{alunoId}}">
+                    
+                    <p class="gabarito-info">
+                        Digite as respostas marcadas pelo aluno. Use letras (A, B, C, D, E) ou 'X' para questão em branco.
+                    </p>
+                    
+                    {{! GRID DE INSERÇÃO DE RESPOSTAS: O layout principal para as respostas. }}
+                    <div class="respostas-grid">
+                        
+                        {{! Loop que itera sobre o array 'questoes' passado pelo controller. }}
+                        {{#each questoes}}
+                        <div class="questao-item">
+                            <label for="resp_{{this.numero}}" class="questao-label">Q{{this.numero}}</label>
+                            
+                            {{! Exibe a resposta oficial da prova como referência para o professor. }}
+                            <div class="gabarito-oficial">
+                                <span>Gabarito: </span>
+                                <span class="resposta-correta">{{this.gabarito}}</span>
+                            </div>
+
+                            {{! Input onde o professor insere a resposta do aluno. }}
+                            <div class="resposta-aluno">
+                                <input 
+                                    type="text" 
+                                    id="resp_{{this.numero}}" 
+                                    name="resp_{{this.numero}}" 
+                                    maxlength="1" 
+                                    required 
+                                    placeholder="?"
+                                    {{! Preenche com a resposta salva anteriormente (útil para edição/re-correção). }}
+                                    value="{{this.respostaAnterior}}"
+                                    data-gabarito="{{this.gabarito}}"
+                                    {{! Aplica classes 'is-correct' ou 'is-wrong' baseadas na correção anterior. }}
+                                    class="resposta-input {{#if this.correta}}is-correct{{else}}is-wrong{{/if}}"
+                                >
+                            </div>
+                        </div>
+                        {{/each}}
+                    </div>
+                    
+                    <div class="form-action-buttons">
+                        <a href="/professor/prova/{{provaId}}/corrigir" class="btn-secondary">Cancelar / Voltar</a>
+                        <button type="submit" class="btn-submit">Salvar Respostas e Corrigir</button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+{{! Rodapé Fixo de Canto a Canto }}
+<div class="full-width-footer-bar">
+    <p class="page-footer-contact">Contate o Suporte do Site</p>
+    <p class="developer-info-bar">Você acessou como Professor(a) | Desenvolvido por Elias Manoel e Lucca Pimenta</p>
+</div>
+
+{{! ------------------------------------------------------------------------------------------------------- }}
+{{! STATUS DE IMPLEMENTAÇÃO: }}
+{{! FRONT-END (Handlebars): Completo (Interface pronta). }}
+{{! CSS: Requer classes específicas para o grid de respostas (.respostas-grid, .questao-item, .is-correct, .is-wrong). }}
+{{! BACK-END (app.js/BD): Pendente. 
+    - CRÍTICO: Rota GET (/professor/prova/:provaId/inserir/:alunoId) para carregar dados e respostas anteriores.
+    - CRÍTICO: Rota POST (/professor/salvar-respostas) para salvar, corrigir e atualizar a nota do aluno no BD. }}
+{{! IA/PLN: Nenhuma aplicação direta. }}
+{{! ------------------------------------------------------------------------------------------------------- }}

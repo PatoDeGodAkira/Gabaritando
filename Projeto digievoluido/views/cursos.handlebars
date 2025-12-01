@@ -1,0 +1,59 @@
+{{! views/cursos.handlebars - Listagem de Provas/Turmas do Aluno }}
+
+<div class="dashboard-layout">
+    
+    <div class="main-content-area">
+        {{! O grande card branco que envolve a lista }}
+        <div class="main-content-card">
+            
+            <h1 class="page-title">Minhas Provas</h1>
+            
+            {{! Controles de busca e ordenação. A funcionalidade é implementada via JavaScript. }}
+            <div class="list-controls">
+                <div id="divBusca" class="search-box">
+                    <input type="text" id="txtBusca" placeholder="Buscar curso..."/>
+                    <button id="btnBusca">🔍</button>
+                </div>
+                <div class="sort-control">
+                    <span>Ordenar por nome do curso</span>
+                    <span class="sort-icon">▼</span>
+                </div>
+            </div>
+
+            {{! Container que irá receber o loop com os cards de prova/curso. }}
+            <div class="courses-list-wrapper">
+                {{! O loop Handlebars deve ser feito aqui, iterando sobre um array 'provas' ou 'cursos'. }}
+                {{! ÚNICO ITEM DE EXEMPLO ESTRUTURAL (Deve ser substituído por um #each) }}
+                <a href="/curso/exemplo" class="course-card">
+                    <span class="course-icon-large">
+                        <img src="/Como-Criar-um-Curso-Online-com-Qualidade-Profissional-Guia-Passo-a-Passo.png" alt="Ícone do Curso" class="course-icon-img">
+                    </span>
+                    <div class="course-details">
+                        <h2 class="course-name">Exemplo (Nome do Curso)</h2>
+                        <p class="course-period">Período 1</p>
+                        <p class="course-info">1 Provas Disponíveis</p>
+                    </div>
+                    {{! Ícone de informação ou sumário. }}
+                    <span class="course-icon-sum">i</span> 
+                </a>
+                {{! FIM DO EXEMPLO }}
+            </div>
+        </div>
+    </div>
+    
+    {{! NOVO BLOCO DE RODAPÉ DE CANTO A CANTO }}
+    <div class="full-width-footer-bar">
+        <p class="page-footer-contact">Contate o Suporte do Site</p>
+        <p class="developer-info-bar">Você acessou como (nome do usuário) | Desenvolvido por Elias Manoel e Lucca Pimenta</p>
+    </div>
+</div>
+
+{{! ------------------------------------------------------------------------------------------------------- }}
+{{! STATUS DE IMPLEMENTAÇÃO: }}
+{{! FRONT-END (Handlebars): Quase Completo (Falta o loop #each sobre a lista de cursos/provas). }}
+{{! CSS: Requer classes de listagem e cards (.list-controls, .course-card, .courses-list-wrapper). }}
+{{! BACK-END (app.js/BD): Pendente. 
+    - CRÍTICO: Rota GET (/cursos) para buscar e injetar o array de cursos/provas associados ao aluno logado. }}
+{{! JS: Pendente. Lógica de busca e ordenação na listagem deve ser implementada em um script. }}
+{{! IA/PLN: Nenhuma aplicação direta. }}
+{{! ------------------------------------------------------------------------------------------------------- }}

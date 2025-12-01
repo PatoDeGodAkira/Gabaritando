@@ -1,0 +1,130 @@
+{{! views/professor-turma-alunos.handlebars - Lista de Alunos da Turma }}
+{{! ------------------------------------------------------------------------------------------------------- }}
+{{! OBJETIVO: Gerenciar os alunos matriculados em uma turma específica. Permite visualização e ações (editar/remover). }}
+{{! ------------------------------------------------------------------------------------------------------- }}
+
+{{> professor-header }} 
+
+<div class="content-wrapper">
+    <div class="dashboard-layout">
+        <div class="main-content-area">
+            <div class="main-content-card">
+                
+                <h1 class="page-title">Alunos da Turma</h1>
+                <p class="turma-detalhe-subtitulo">
+                    Turma: <strong>{{turmaNome}}</strong> (ID: {{turmaId}})
+                </p>
+
+                {{! Barra de Ações: Voltar e Adicionar Aluno (via Modal). }}
+                <div class="action-bar top-action-bar">
+                    <a href="/professor/turmas" class="btn-secondary back-button">
+                        <i class="fas fa-arrow-left"></i> Voltar às Turmas
+                    </a>
+                    {{! Botão que chama a função JS para abrir o Modal. }}
+                    <button class="btn-submit add-button" onclick="openModal('addAlunoModal')">
+                        <i class="fas fa-user-plus"></i> Adicionar Novo Aluno
+                    </button>
+                </div>
+                
+                {{! --------------------- TABELA DE ALUNOS --------------------- }}
+                <div class="table-responsive">
+                    <table class="list-table alunos-table">
+                        <thead>
+                            <tr>
+                                <th>Nome do Aluno</th>
+                                <th>Matrícula</th>
+                                <th>Última Atividade</th>
+                                <th class="actions-column">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {{! Handlebars Loop: Itera sobre a lista de 'alunos' fornecida pela rota. }}
+                            {{#each alunos}}
+                            <tr>
+                                <td>{{this.nome}}</td>
+                                <td>{{this.matricula}}</td>
+                                <td>{{this.ultimaAtividade}}</td>
+                                <td class="actions-column">
+                                    {{! Botões de ação (Edição e Remoção) requerem JS para funcionar. }}
+                                    <button class="btn-icon edit-btn" title="Editar Informações">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn-icon delete-btn" title="Remover da Turma">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            {{/each}}
+
+                            {{! Mensagem exibida se a lista 'alunos' estiver vazia. }}
+                            {{#unless alunos}}
+                            <tr>
+                                <td colspan="4" class="empty-message-row">
+                                    Nenhum aluno encontrado nesta turma. Comece a adicionar novos alunos!
+                                </td>
+                            </tr>
+                            {{/unless}}
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+{{! --------------------- MODAL DE ADIÇÃO DE ALUNO --------------------- }}
+{{! Estrutura de Modal simples (requer CSS para estilos e JS para exibição). }}
+<div id="addAlunoModal" class="modal">
+    <div class="modal-content">
+        <span class="close-button" onclick="closeModal('addAlunoModal')">&times;</span>
+        <h2>Adicionar Aluno à Turma {{turmaNome}}</h2>
+        {{! O formulário envia o novo aluno para uma rota POST de adição. }}
+        <form action="/professor/turma/{{turmaId}}/adicionar-aluno" method="POST" class="simple-form">
+            <div class="form-group">
+                <label for="alunoNome">Nome Completo</label>
+                <input type="text" id="alunoNome" name="nome" required>
+            </div>
+            <div class="form-group">
+                <label for="alunoMatricula">Matrícula</label>
+                <input type="text" id="alunoMatricula" name="matricula" required>
+            </div>
+            <button type="submit" class="btn-submit full-width-btn">Salvar Novo Aluno</button>
+        </form>
+    </div>
+</div>
+
+{{! Rodapé Fixo de Canto a Canto. }}
+<div class="full-width-footer-bar">
+    <p class="page-footer-contact">Contate o Suporte do Site</p>
+    <p class="developer-info-bar">Você acessou como Professor(a) | Desenvolvido por Elias Manoel e Lucca Pimenta</p>
+</div>
+
+{{! --------------------- FUNÇÕES JAVASCRIPT LOCAIS PARA O MODAL --------------------- }}
+<script>
+    // Funções para controlar a visibilidade do modal.
+    function openModal(modalId) {
+        document.getElementById(modalId).style.display = "block";
+    }
+
+    function closeModal(modalId) {
+        document.getElementById(modalId).style.display = "none";
+    }
+
+    // Fecha o modal ao clicar fora dele.
+    window.onclick = function(event) {
+        if (event.target.classList.contains('modal')) {
+            event.target.style.display = "none";
+        }
+    }
+</script>
+
+{{! ------------------------------------------------------------------------------------------------------- }}
+{{! STATUS DE IMPLEMENTAÇÃO: }}
+{{! FRONT-END (Handlebars/JS): Completo (Interface pronta e JS básico para o modal). }}
+{{! CSS: Requer estilos para 'alunos-table', 'action-bar', e todo o sistema de 'modal'. O CSS do modal é CRÍTICO. }}
+{{! BACK-END (app.js/BD): 
+{{!    - CRÍTICO: Rota /professor/turma/:id/alunos precisa buscar a lista 'alunos' no BD. 
+{{!    - CRÍTICO: Implementar as rotas POST para /adicionar-aluno, e as rotas (normalmente DELETE/PUT/POST) para 'Editar' e 'Remover' alunos.
+{{!    - DADOS: O campo 'ultimaAtividade' exigirá uma consulta ou um campo de timestamp na tabela de atividades/respostas do aluno. }}
+{{! ------------------------------------------------------------------------------------------------------- }}

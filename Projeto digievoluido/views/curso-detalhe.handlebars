@@ -1,0 +1,63 @@
+{{! views/curso-detalhe.handlebars - Detalhe da Turma/Curso para o Aluno }}
+
+<div class="dashboard-layout">
+    
+    {{! Coluna 1: Sidebar Principal (Partial) }}
+    {{> sidebar }} 
+
+    <div class="main-content-area course-main-section">
+        
+        {{! Header da Seção do Curso }}
+        <div class="course-header">
+            <h1 class="course-name-title">{{cursoNome}}</h1>
+            {{! Botão de navegação para a tela de notas do aluno (requer cursoId). }}
+            <a href="/curso/{{cursoId}}/minha-nota" class="btn-nota">Minha Nota</a>
+        </div>
+
+        <div class="course-content-layout">
+            
+            {{! Coluna 2: Menu de Navegação Específico do Curso (Avisos/Provas/etc.) }}
+            <div class="course-menu">
+                <h3 class="course-menu-title">{{cursoNome}}</h3>
+                <ul class="course-nav">
+                    {{! Itera sobre os itens de menu específicos do curso (Ex: Avisos, Material, Provas). }}
+                    {{#each menuItens}}
+                    <li>
+                        {{! O link usa o cursoId do contexto pai (..) e o ID do item de menu atual. }}
+                        <a href="/curso/{{../cursoId}}/{{id}}" class="{{#if isExpanded}}active{{/if}}">
+                            <span class="menu-icon">{{icon}}</span> {{nome}}
+                        </a>
+                    </li>
+                    {{/each}}
+                </ul>
+            </div>
+            
+            {{! Coluna 3: Conteúdo Principal (Recado, Descrição, etc.) }}
+            <div class="course-content-area">
+                
+                <h2 class="content-title">{{conteudoPrincipal.titulo}}</h2>
+
+                {{! Exibe o recado ou descrição da prova/curso. }}
+                <div class="course-professor-note">
+                    <p>{{conteudoPrincipal.texto}}</p>
+                </div>
+                
+                {{! Rodapé da página (Contato e Desenvolvedores) }}
+                <footer class="main-footer-course">
+                    <p>Contate o Suporte do Site | Você acessou como (nome do usuário)</p>
+                    <p>Desenvolvido por Elias Manoel e Lucca Pimenta</p>
+                </footer>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+{{! ------------------------------------------------------------------------------------------------------- }}
+{{! STATUS DE IMPLEMENTAÇÃO: }}
+{{! FRONT-END (Handlebars): Completo (Interface pronta). }}
+{{! CSS: Requer classes complexas de layout em 3 colunas (.course-main-section, .course-content-layout, .course-menu, .course-content-area). }}
+{{! BACK-END (app.js/BD): Pendente. 
+    - CRÍTICO: Rota GET (/curso/:cursoId) para buscar o nome do curso, os itens de menu e o conteúdo principal. }}
+{{! IA/PLN: Nenhuma aplicação direta. }}
+{{! ------------------------------------------------------------------------------------------------------- }}

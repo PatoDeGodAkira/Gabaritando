@@ -1,0 +1,83 @@
+{{! views/sobre.handlebars - Página Sobre a Plataforma }}
+{{! ------------------------------------------------------------------------------------------------------- }}
+{{! OBJETIVO: Página pública que apresenta a missão da plataforma e a equipe desenvolvedora. }}
+{{! ------------------------------------------------------------------------------------------------------- }}
+
+{{! Wrapper Principal. Reutiliza classes da Home. }}
+<div class="home-container">
+    
+    {{! Faixa Superior: Título da Página. Reutiliza classes da Home para consistência visual. }}
+    <div class="home-header-band">
+        <div class="home-header-content">
+            <h1 class="welcome-title">
+                Conheça o <span class="app-name">GABARITANDO</span>
+            </h1>
+        </div>
+    </div>
+
+    {{! Conteúdo principal da página Sobre. }}
+    <div class="about-content">
+        
+        {{! Seção 1: Nossa Missão (Layout com texto e imagem lado a lado) }}
+        <section class="mission-section">
+            <div class="mission-text-container">
+                <h2>Nossa Missão</h2>
+                    <p>
+                        Nossa missão é revolucionar a correção e a gestão de provas no ambiente escolar. Acreditamos que o tempo do educador deve ser investido em ensinar e inspirar, e não em tarefas repetitivas. Por meio de uma plataforma inteligente e intuitiva, o Gabaritando otimiza processos, desde a criação do gabarito até a análise final de desempenho, garantindo rapidez, precisão e mais tempo livre para o que realmente importa: o aprendizado.
+                    </p>
+            </div>
+            {{! A imagem usada aqui precisa estar acessível na pasta pública. }}
+            <div class="mission-image-container">
+                <img src="/c1h8z0ptn4eq02o4uzqol6i8k.jpg" alt="Professora lendo para alunos" class="mission-image">
+            </div>
+        </section>
+
+        {{! Linha divisória. }}
+        <hr class="section-divider">
+
+        {{! Seção 2: Sobre os Desenvolvedores (Cards) }}
+        <section class="developers-section">
+            <h2>Sobre os Desenvolvedores</h2>
+            <p class="developers-intro">
+                Aqui vamos por um pouco mais sobre nós, sempre mirando na relação a parte de desenvolvimento dessa
+                plataforma e nossa história.
+                [Linhas de texto de exemplo...]
+            </p>
+            {{! Marcadores de linha de exemplo que devem ser removidos e substituídos por conteúdo real: }}
+            <hr><hr><hr><hr><hr> 
+
+            {{! Container dos cards individuais dos membros da equipe. }}
+            <div class="developer-cards-container">
+                
+                <div class="developer-card">
+                    {{! Imagem de Perfil. Requer o arquivo 'perfil.webp'. }}
+                    <img src="/perfil.webp" alt="Foto Elias" class="dev-avatar">
+                    <h3>Elias Manoel dos Santos</h3>
+                    <p class="dev-description">
+                        Elias foi o principal responsável pela identidade visual e Design de toda a plataforma Gabaritando, garantindo uma interface amigável e intuitiva. Além disso, colaborou ativamente no desenvolvimento do Back-end junto com Lucca, focando na lógica e na estrutura de dados do sistema.
+                    </p>
+                </div>
+
+                <div class="developer-card">
+                    {{! Imagem de Perfil. Requer o arquivo 'perfil.webp'. }}
+                    <img src="/perfil.webp" alt="Foto Lucca" class="dev-avatar">
+                    <h3>Lucca Pimenta Concha</h3>
+                    <p class="dev-description">
+                        Lucca desenvolveu a base estrutural do Front-end, transformando o design em código funcional para todas as páginas. Ele também contribuiu de forma essencial no desenvolvimento do Back-end, trabalhando em conjunto na lógica central e na integração com o banco de dados.
+                    </p>
+                </div>
+                
+            </div>
+        </section>
+
+    </div> {{! Fim do about-content }}
+</div>
+
+{{! ------------------------------------------------------------------------------------------------------- }}
+{{! STATUS DE IMPLEMENTAÇÃO: }}
+{{! FRONT-END (Handlebars): Completo (Interface pronta). }}
+{{! CSS: O CSS da página Sobre (classes como 'mission-section', 'developer-card') precisa ser revisado/criado. Atualmente usa a estrutura 'home-container' e 'home-header-band' para o layout principal. }}
+{{! BACK-END (app.js/BD): Completo (É uma página estática, não requer dados do BD). 
+{{!    - CRÍTICO: Garantir que o link /sobre esteja configurado na rota pública do app.js. }}
+{{! IA/PLN: Nenhuma aplicação direta. }}
+{{! ------------------------------------------------------------------------------------------------------- }}

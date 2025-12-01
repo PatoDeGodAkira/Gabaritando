@@ -1,0 +1,138 @@
+<div class="container mx-auto p-4 md:p-8">
+<!-- Importação de Font Awesome para ícones -->
+<link href="https://www.google.com/search?q=https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+<!-- Configuração de tipografia Tailwind para Inter -->
+<style>
+@import url('https://www.google.com/search?q=https://fonts.googleapis.com/css2%3Ffamily%3DInter:wght%40400%3B600%3B700%3B800%26display%3Dswap');
+body {
+font-family: 'Inter', sans-serif;
+background-color: #f3f4f6;
+}
+</style>
+
+<!-- Bloco de Título e Botão Voltar (Adaptativo) -->
+<div class="flex justify-between items-center mb-6 border-b pb-3">
+    <h1 class="text-4xl font-extrabold text-indigo-700">{{sala.nome}}</h1>
+    
+    {{#if isProfessor}}
+        <a href="/professor-home" class="text-indigo-600 hover:text-indigo-800 transition duration-150 ease-in-out font-semibold flex items-center">
+            <i class="fas fa-arrow-left mr-2"></i> Voltar para o Dashboard (Professor)
+        </a>
+    {{else}}
+        <a href="/aluno-home" class="text-indigo-600 hover:text-indigo-800 transition duration-150 ease-in-out font-semibold flex items-center">
+            <i class="fas fa-arrow-left mr-2"></i> Voltar para Minhas Salas (Aluno)
+        </a>
+    {{/if}}
+</div>
+
+<!-- Bloco de Detalhes da Sala (Adaptativo) -->
+<div class="bg-white p-6 rounded-xl shadow-xl mb-8 border-t-4 border-indigo-500">
+    <h2 class="text-xl font-semibold text-gray-800 mb-4 flex items-center">
+        <i class="fas fa-info-circle text-indigo-500 mr-2"></i> Detalhes da Sala
+    </h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+            <p class="text-sm font-medium text-gray-500">Descrição da Disciplina:</p>
+            <p class="text-lg text-gray-900 mt-1">{{sala.descricao}}</p>
+        </div>
+        
+        {{#if isProfessor}}
+            <!-- APENAS PROFESSOR VÊ O CÓDIGO DE ACESSO -->
+            <div>
+                <p class="text-sm font-medium text-gray-500">Código de Acesso para Alunos:</p>
+                <div class="flex items-center space-x-3 mt-1">
+                    <span class="text-2xl font-mono font-bold text-teal-700 bg-teal-100 p-2 rounded-lg inline-block shadow-inner tracking-wider select-all">{{sala.codigo_sala}}</span>
+                    <button id="copy-code-btn" class="text-sm text-indigo-600 hover:text-indigo-800" title="Copiar código">
+                        <i class="fas fa-copy"></i>
+                    </button>
+                </div>
+            </div>
+        {{/if}}
+    </div>
+</div>
+
+<!-- Seção Principal: Questionários (Provas) -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+    
+    <div class="lg:col-span-2">
+        <div class="flex justify-between items-center mb-4">
+            <h2 class="text-2xl font-semibold text-gray-800">Questionários (Provas)</h2>
+            {{#if isProfessor}}
+                <button class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg shadow-md transition duration-150 ease-in-out flex items-center">
+                    <i class="fas fa-plus mr-2"></i> Criar Novo Questionário
+                </button>
+            {{/if}}
+        </div>
+        
+        <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-lg min-h-[200px] flex items-center justify-center">
+            <div class="text-center p-10">
+                <i class="fas fa-file-alt text-5xl text-gray-300 mb-3"></i>
+                <p class="text-gray-600 italic">
+                    {{#if isProfessor}}
+                        Nenhum questionário criado ainda. Use o botão "Criar Novo Questionário" para começar.
+                    {{else}}
+                        Aguardando a liberação de provas pelo professor. Verifique esta página mais tarde!
+                    {{/if}}
+                </p>
+            </div>
+            <!-- FUTURO: Bloco de listagem de questionários -->
+        </div>
+    </div>
+
+    <!-- Seção de Alunos Inscritos (APENAS PROFESSOR VÊ) -->
+    {{#if isProfessor}}
+        <div class="lg:col-span-1">
+            <h2 class="text-2xl font-semibold text-gray-800 mb-4">Alunos Inscritos (0)</h2>
+            <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-lg min-h-[200px] flex items-center justify-center">
+                <div class="text-center p-4">
+                    <i class="fas fa-users text-4xl text-gray-300 mb-3"></i>
+                    <p class="text-gray-500 italic">Nenhum aluno se inscreveu nesta sala.</p>
+                </div>
+                <!-- FUTURO: Bloco de listagem de alunos -->
+            </div>
+        </div>
+    {{/if}}
+</div>
+
+
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+const copyButton = document.getElementById('copy-code-btn');
+const codeElement = document.querySelector('.text-2xl.font-mono.font-bold');
+
+    if (copyButton &amp;&amp; codeElement) {
+        copyButton.addEventListener(&#39;click&#39;, function() {
+            // Obter o texto do código (ignora tags HTML)
+            const code = codeElement.innerText;
+            
+            // Usar execCommand para compatibilidade com iframe
+            const tempTextArea = document.createElement(&#39;textarea&#39;);
+            tempTextArea.value = code;
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            
+            try {
+                const successful = document.execCommand(&#39;copy&#39;);
+                if (successful) {
+                    // Feedback visual simples
+                    const originalHtml = copyButton.innerHTML;
+                    copyButton.innerHTML = &#39;&lt;i class=&quot;fas fa-check text-green-500 mr-1&quot;&gt;&lt;/i&gt; Copiado!&#39;;
+                    setTimeout(() =&gt; {
+                        copyButton.innerHTML = originalHtml;
+                    }, 2000);
+                } else {
+                    console.error(&#39;Falha ao copiar o texto.&#39;);
+                }
+            } catch (err) {
+                console.error(&#39;Erro ao usar execCommand: &#39;, err);
+            } finally {
+                document.body.removeChild(tempTextArea);
+            }
+        });
+    }
+});
+
+
+</script>

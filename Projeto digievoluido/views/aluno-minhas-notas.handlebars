@@ -1,0 +1,100 @@
+{{! views/aluno-minhas-notas.handlebars - Lista de Notas do Aluno }}
+
+{{> header }} 
+
+<div class="content-wrapper">
+    <div class="dashboard-layout">
+        
+        {{! Sidebar para manter a navegação }}
+        {{> sidebar }} 
+
+        {{! --------------------- CONTEÚDO PRINCIPAL --------------------- }}
+        <div class="main-content-area">
+            
+            <div class="main-content-card list-card-container">
+                
+                <h1 class="page-title">Minhas Notas e Desempenho</h1>
+                <p class="turma-detalhe-subtitulo">
+                    Visualize todas as suas notas por prova. Clique no nome da prova para ver o resultado detalhado.
+                </p>
+                
+                {{! --------------------- FILTROS E SUMÁRIO --------------------- }}
+                <div class="filter-controls-bar">
+                    <div class="summary-info">
+                        {{! Exibe a média geral e o total de provas corrigidas. }}
+                        Média Geral: <span class="badge primary">{{mediaGeral}}%</span> | Provas Corrigidas: <span class="badge tertiary">{{totalCorrigidas}}</span>
+                    </div>
+
+                    {{! Dropdown para filtro de disciplina (A funcionalidade é via JS). }}
+                    <div class="filter-form-group">
+                        <label for="filtroDisciplina">Filtrar por Disciplina:</label>
+                        <select id="filtroDisciplina" name="filtroDisciplina">
+                            <option value="all">Todas</option>
+                            {{! Os options abaixo devem ser gerados dinamicamente com base nas disciplinas do aluno. }}
+                            <option value="matematica">Matemática (4)</option>
+                            <option value="historia">História (2)</option>
+                            <option value="quimica">Química (1)</option>
+                        </select>
+                    </div>
+                </div>
+
+                {{! --------------------- TABELA DE NOTAS --------------------- }}
+                <div class="grades-list-table table-responsive">
+                    <table class="list-table">
+                        <thead>
+                            <tr>
+                                <th>Prova / Avaliação</th>
+                                <th>Disciplina</th>
+                                <th>Data da Correção</th>
+                                <th>Sua Nota</th>
+                                <th>Média da Turma</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {{! Loop que itera sobre o histórico de notas do aluno. }}
+                            {{#each historicoNotas}}
+                            {{! A classe 'grade-{{this.statusClass}}' pode estilizar a linha (ex: reprovado em vermelho claro). }}
+                            <tr class="grade-{{this.statusClass}}">
+                                {{! Link para o resultado detalhado da prova. }}
+                                <td><a href="/aluno/prova/{{this.id}}/resultado">{{this.nome}}</a></td>
+                                <td>{{this.disciplina}}</td>
+                                <td>{{this.dataCorrecao}}</td>
+                                <td class="grade-value-cell">{{this.nota}} / {{this.valorTotal}}</td>
+                                <td>{{this.mediaTurma}}</td>
+                                <td class="status-cell">
+                                    {{! Badge com o status (Aprovado, Reprovado, Pendente). }}
+                                    <span class="badge {{this.statusClass}}">{{this.statusTexto}}</span>
+                                </td>
+                            </tr>
+                            {{/each}}
+                        </tbody>
+                    </table>
+                    
+                    {{! Mensagem exibida se a lista de notas estiver vazia. }}
+                    {{#unless historicoNotas}}
+                        <p class="empty-list-message">Você ainda não tem provas corrigidas. Responda a uma prova para ver seu resultado!</p>
+                    {{/unless}}
+                </div>
+                
+            </div>
+            
+        </div>
+    </div>
+</div>
+
+{{! Rodapé Fixo de Canto a Canto }}
+<div class="full-width-footer-bar">
+    <p class="page-footer-contact">Contate o Suporte do Site</p>
+    <p class="developer-info-bar">Você acessou como Aluno(a) | Desenvolvido por Elias Manoel e Lucca Pimenta</p>
+</div>
+
+{{! ------------------------------------------------------------------------------------------------------- }}
+{{! STATUS DE IMPLEMENTAÇÃO: }}
+{{! FRONT-END (Handlebars): Completo (Interface pronta e tabela estruturada). }}
+{{! CSS: Requer classes de tabela (.list-table, .table-responsive), classes de filtro (.filter-controls-bar, .summary-info) e classes de badge condicionais (.badge.success, .badge.danger). }}
+{{! BACK-END (app.js/BD): Pendente. 
+    - CRÍTICO: Rota GET (/aluno/notas) para buscar média geral, total de provas corrigidas e o array 'historicoNotas' do aluno. }}
+{{! JS: Pendente. Lógica de filtro por disciplina precisa ser implementada. }}
+{{! IA/PLN: Nenhuma aplicação direta. }}
+{{! ------------------------------------------------------------------------------------------------------- }}

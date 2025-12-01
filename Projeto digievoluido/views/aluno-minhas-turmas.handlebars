@@ -1,0 +1,91 @@
+{{! views/aluno-minhas-turmas.handlebars - Gerenciamento de Turmas do Aluno }}
+
+{{> header }} 
+
+<div class="content-wrapper">
+    <div class="dashboard-layout">
+        
+        {{! Sidebar para manter a navegação }}
+        {{> sidebar }} 
+
+        {{! --------------------- CONTEÚDO PRINCIPAL --------------------- }}
+        <div class="main-content-area">
+            
+            <div class="main-content-card list-card-container">
+                
+                <h1 class="page-title">Minhas Turmas</h1>
+                <p class="turma-detalhe-subtitulo">
+                    Aqui estão as turmas das quais você faz parte. Use o formulário abaixo para entrar em uma nova turma.
+                </p>
+                
+                {{! --------------------- INGRESSAR EM NOVA TURMA --------------------- }}
+                <div class="join-class-section">
+                    <h2 class="section-title">Ingressar em uma Nova Turma</h2>
+                    <p>Peça ao seu professor o código de acesso da turma e insira-o abaixo:</p>
+                    
+                    <form action="/aluno/turmas/ingressar" method="POST" class="join-class-form">
+                        {{! Input para o código de acesso da turma. }}
+                        <input type="text" name="codigoAcesso" required 
+                            placeholder="Ex: MAT7A25" maxlength="10" class="code-input">
+                        <button type="submit" class="btn-submit">
+                            <i class="fas fa-plus-circle"></i> Entrar na Turma
+                        </button>
+                    </form>
+                </div>
+
+                {{! --------------------- LISTA DE TURMAS ATUAIS --------------------- }}
+                <h2 class="section-title" style="margin-top: 40px;">Minhas Turmas Atuais ({{turmas.length}})</h2>
+                
+                {{! Container que armazena a lista de turmas em formato de card. }}
+                <div class="courses-list-wrapper">
+                    {{! Loop que itera sobre o array de turmas do aluno. }}
+                    {{#each turmas}}
+                    <div class="course-card aluno-turma-card">
+                        <div class="course-icon-large">
+                            {{! Exibe a inicial da disciplina no ícone. }}
+                            <span class="initials">{{this.disciplinaInicial}}</span>
+                        </div>
+                        <div class="course-details">
+                            <h3 class="course-name">{{this.nome}}</h3>
+                            <p class="course-period">Professor(a): {{this.professor}}</p>
+                            <p class="course-info">Disciplina: {{this.disciplina}} ({{this.anoLetivo}})</p>
+                        </div>
+                        <div class="turma-actions">
+                            {{! Exibe o código da turma. }}
+                            <span class="badge tertiary">{{this.codigo}}</span>
+                            {{! Botão para sair da turma. Deve ter confirmação via JS. }}
+                            <button class="btn-icon delete-btn" title="Sair da Turma">
+                                <i class="fas fa-sign-out-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                    {{/each}}
+
+                    {{! Mensagem exibida se não houver turmas no array. }}
+                    {{#unless turmas}}
+                        <p class="empty-list-message">Você não está em nenhuma turma. Use o formulário acima para ingressar!</p>
+                    {{/unless}}
+                </div>
+                
+            </div>
+            
+        </div>
+    </div>
+</div>
+
+{{! Rodapé Fixo de Canto a Canto }}
+<div class="full-width-footer-bar">
+    <p class="page-footer-contact">Contate o Suporte do Site</p>
+    <p class="developer-info-bar">Você acessou como Aluno(a) | Desenvolvido por Elias Manoel e Lucca Pimenta</p>
+</div>
+
+{{! ------------------------------------------------------------------------------------------------------- }}
+{{! STATUS DE IMPLEMENTAÇÃO: }}
+{{! FRONT-END (Handlebars): Completo (Interface pronta, incluindo loops). }}
+{{! CSS: Requer classes de card específicas para turmas (.aluno-turma-card) e o layout de ingresso (.join-class-section, .join-class-form). }}
+{{! BACK-END (app.js/BD): Pendente. 
+    - CRÍTICO: Rota GET (/aluno/turmas) para buscar e injetar a lista de turmas do aluno logado.
+    - CRÍTICO: Rota POST (/aluno/turmas/ingressar) para processar o código de acesso e adicionar o aluno.
+    - CRÍTICO: Rota POST ou DELETE para processar a saída de uma turma. }}
+{{! IA/PLN: Nenhuma aplicação direta. }}
+{{! ------------------------------------------------------------------------------------------------------- }}

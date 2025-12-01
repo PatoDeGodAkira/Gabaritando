@@ -1,0 +1,274 @@
+<style>
+/* Importações */
+@import url('https://www.google.com/search?q=https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css');
+@import url('https://www.google.com/search?q=https://fonts.googleapis.com/css2%3Ffamily%3DPoppins:wght%40400%3B600%3B700%26display%3Dswap');
+
+:root {
+--primary-color-professor: #9C27B0; /* Roxo para o tema do professor /
+--secondary-color-professor: #FFC107; / Amarelo de contraste */
+--background-color: #F8F9FA;
+--card-bg: #FFFFFF;
+--text-color: #333333;
+--light-text: #6C757D;
+--disabled-bg: #EAEAEA;
+--disabled-text: #999999;
+}
+
+/* Base */
+body {
+font-family: 'Poppins', sans-serif;
+background-color: var(--background-color);
+color: var(--text-color);
+}
+
+.content-wrapper {
+max-width: 800px;
+margin: 40px auto;
+padding: 0 20px;
+}
+
+/* Título da Página */
+.page-header {
+margin-bottom: 30px;
+border-bottom: 2px solid #eee;
+padding-bottom: 15px;
+}
+.page-title-main {
+font-size: 2em;
+color: var(--primary-color-professor);
+font-weight: 700;
+}
+.page-subtitle {
+color: var(--light-text);
+font-size: 1em;
+margin-top: 5px;
+}
+
+/* Card Principal (Formulário) */
+.card-form {
+background: var(--card-bg);
+border-radius: 12px;
+box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+padding: 30px;
+border-top: 5px solid var(--primary-color-professor);
+}
+
+/* Campos do Formulário */
+.form-field {
+margin-bottom: 25px;
+}
+.form-field label {
+display: block;
+margin-bottom: 8px;
+font-weight: 600;
+font-size: 1em;
+color: var(--text-color);
+}
+.form-input, .form-select {
+width: 100%;
+padding: 12px;
+border: 1px solid #E0E0E0;
+border-radius: 8px;
+box-sizing: border-box;
+transition: border-color 0.3s;
+font-size: 1em;
+}
+.form-input:focus, .form-select:focus {
+border-color: var(--secondary-color-professor);
+outline: none;
+box-shadow: 0 0 0 3px rgba(255, 193, 7, 0.3);
+}
+
+/* Opções de Tipo (Radio Buttons) */
+.radio-group {
+display: flex;
+gap: 30px;
+margin-top: 10px;
+}
+
+.radio-option {
+display: flex;
+align-items: center;
+cursor: pointer;
+font-weight: 500;
+}
+
+.radio-option input[type="radio"] {
+-webkit-appearance: none;
+-moz-appearance: none;
+appearance: none;
+width: 18px;
+height: 18px;
+border: 2px solid var(--primary-color-professor);
+border-radius: 50%;
+margin-right: 10px;
+position: relative;
+outline: none;
+transition: all 0.2s ease;
+}
+
+.radio-option input[type="radio"]:checked {
+background-color: var(--primary-color-professor);
+border-color: var(--primary-color-professor);
+}
+
+.radio-option input[type="radio"]:checked::before {
+content: '';
+display: block;
+width: 8px;
+height: 8px;
+background: var(--card-bg);
+border-radius: 50%;
+position: absolute;
+top: 50%;
+left: 50%;
+transform: translate(-50%, -50%);
+}
+
+.radio-option input[type="radio"]:disabled {
+border-color: var(--disabled-text);
+background-color: var(--disabled-bg);
+cursor: not-allowed;
+}
+.radio-option input[type="radio"]:disabled + span {
+color: var(--disabled-text);
+}
+
+/* Mensagem de Aviso /
+.disabled-info {
+font-size: 0.85em;
+color: var(--disabled-text);
+margin-top: 5px;
+margin-left: 28px; / Alinha com o radio button */
+}
+
+/* Botões */
+.form-actions {
+display: flex;
+justify-content: space-between;
+gap: 15px;
+margin-top: 30px;
+}
+
+.btn-primary {
+background-color: var(--primary-color-professor);
+color: white;
+border: none;
+padding: 12px 25px;
+border-radius: 8px;
+cursor: pointer;
+transition: background-color 0.3s ease;
+font-weight: 600;
+display: flex;
+align-items: center;
+}
+.btn-primary:hover {
+background-color: #7B1FA2;
+}
+.btn-primary i {
+margin-right: 8px;
+}
+
+.btn-back {
+background-color: #E0E0E0;
+color: var(--text-color);
+text-decoration: none;
+padding: 12px 25px;
+border-radius: 8px;
+transition: background-color 0.3s ease;
+font-weight: 600;
+display: flex;
+align-items: center;
+}
+.btn-back:hover {
+background-color: #C0C0C0;
+}
+.btn-back i {
+margin-right: 8px;
+}
+
+/* Mensagens Flash */
+.alert {
+padding: 15px;
+margin-bottom: 20px;
+border-radius: 8px;
+font-weight: bold;
+display: flex;
+align-items: center;
+}
+.alert i {
+margin-right: 10px;
+}
+.alert-danger {
+color: #721c24;
+background-color: #f8d7da;
+border: 1px solid #f5c6cb;
+}
+.alert-success {
+color: #155724;
+background-color: #d4edda;
+border: 1px solid #c3e6cb;
+}
+</style>
+
+<div class="content-wrapper">
+
+<div class="page-header">
+<h1 class="page-title-main">Criar Novo Questionário (Prova)</h1>
+<p class="page-subtitle">Sala: <strong>{{salaNome}}</strong> (ID: {{salaId}})</p>
+</div>
+
+{{!-- BLOCO DE MENSAGENS FLASH (Erro e Sucesso) --}}
+{{#if errorMessage}}
+<div class="alert alert-danger" role="alert"><i class="fas fa-exclamation-triangle"></i> {{errorMessage}}</div>
+{{/if}}
+{{#if successMessage}}
+<div class="alert alert-success" role="alert"><i class="fas fa-check-circle"></i> {{successMessage}}</div>
+{{/if}}
+{{!-- FIM DO BLOCO DE MENSAGENS --}}
+
+<div class="card-form">
+{{!-- A CORREÇÃO FOI APLICADA AQUI: Adicionado /sala/{{salaId}} ao action do formulário --}}
+<form action="/sala/{{salaId}}/questionario/criar" method="POST">
+
+    <input type="hidden" name="salaId" value="{{salaId}}">
+
+    <div class="form-field">
+        <label for="titulo">Título da Prova / Questionário</label>
+        <input type="text" id="titulo" name="titulo" class="form-input" placeholder="Ex: Avaliação Bimestral de História" maxlength="150" required>
+    </div>
+
+    <div class="form-field">
+        <label>Selecione o Tipo de Questão Principal</label>
+        <div class="radio-group">
+            
+            {{!-- MÚLTIPLA ESCOLHA --}}
+            <label class="radio-option">
+                <input type="radio" name="tipo" value="multipla_escolha" checked>
+                <span><i class="fas fa-list-ul"></i> Múltipla Escolha</span>
+            </label>
+
+            {{!-- DISSERTATIVA (DESABILITADO TEMPORARIAMENTE) --}}
+            <label class="radio-option">
+                <input type="radio" name="tipo" value="dissertativa" disabled>
+                <span><i class="fas fa-align-left"></i> Dissertativa (Em Breve)</span>
+                <p class="disabled-info">Funcionalidade de correção complexa em desenvolvimento.</p>
+            </label>
+
+        </div>
+    </div>
+
+    <div class="form-actions">
+        <a href="/sala/{{salaId}}/gerenciar" class="btn-back">
+            <i class="fas fa-arrow-left"></i> Voltar para Sala
+        </a>
+        <button type="submit" class="btn-primary">
+            <i class="fas fa-plus-circle"></i> Criar e Adicionar Questões
+        </button>
+    </div>
+</form>
+
+
+</div>
+
+</div>

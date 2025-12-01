@@ -1,0 +1,99 @@
+{{! views/professor-turma-detalhe.handlebars - Página Detalhes da Turma }}
+{{! ------------------------------------------------------------------------------------------------------- }}
+{{! OBJETIVO: Dashboard de uma turma específica, com resumo estatístico e lista de provas aplicadas. }}
+{{! ------------------------------------------------------------------------------------------------------- }}
+
+{{> professor-header }} 
+
+<div class="content-wrapper">
+    <div class="dashboard-layout">
+        <div class="main-content-area">
+            {{! O grande card branco principal. }}
+            <div class="main-content-card">
+                
+                {{! Título com informações da turma. }}
+                <h1 class="page-title">{{turmaNome}} - {{disciplina}}</h1>
+                <p class="turma-detalhe-subtitulo">Código da Turma: #{{turmaId}} | Professor(a): {{professorNome}}</p>
+                
+                {{! --------------------- CARDS DE RESUMO/ESTATÍSTICAS DA TURMA --------------------- }}
+                <div class="stats-summary-container">
+                    
+                    {{! Dados estatísticos requerem consultas agregadas no BD. }}
+                    <div class="stat-card primary">
+                        <span class="stat-icon">🧑‍🎓</span>
+                        <p class="stat-value">{{totalAlunos}}</p>
+                        <p class="stat-label">Total de Alunos</p>
+                    </div>
+
+                    <div class="stat-card secondary">
+                        <span class="stat-icon">📝</span>
+                        <p class="stat-value">{{totalProvas}}</p>
+                        <p class="stat-label">Provas Aplicadas</p>
+                    </div>
+                    
+                    <div class="stat-card tertiary">
+                        <span class="stat-icon">🎯</span>
+                        <p class="stat-value">{{mediaGeral}}%</p>
+                        <p class="stat-label">Média Geral da Turma</p>
+                    </div>
+
+                    {{! Card de Ação Rápida: Gerenciamento de Alunos. }}
+                    <div class="stat-card quaternary">
+                        <span class="stat-icon">🔔</span>
+                        <p class="stat-value">Gerenciar Alunos</p>
+                        <p class="stat-label action-link"><a href="/professor/turma/{{turmaId}}/alunos">Acessar Lista</a></p>
+                    </div>
+                </div>
+
+                {{! --------------------- LISTAGEM DE PROVAS DA TURMA --------------------- }}
+                <h2 class="section-title">Provas Cadastradas</h2>
+                
+                <div class="courses-list-wrapper">
+                    {{! Handlebars Loop: Itera sobre as provas aplicadas NESTA turma. }}
+                    {{! Link leva às estatísticas ou tela de correção da prova (/professor/prova/:id/estatisticas). }}
+                    {{#each provas}}
+                    <a href="/professor/prova/{{this.id}}/estatisticas" class="course-card professor-prova-card">
+                        <div class="course-icon-large">
+                            <span class="initials">{{this.tipoIcone}}</span>
+                        </div>
+                        <div class="course-details">
+                            <h3 class="course-name">{{this.nome}}</h3>
+                            <p class="course-period">Data: {{this.dataAplicacao}}</p>
+                            <p class="course-info">Média: {{this.mediaProva}}% | Respostas: {{this.respostasCount}}</p>
+                        </div>
+                        <span class="course-icon-sum action-link-btn">Gerenciar</span>
+                    </a>
+                    {{/each}}
+                    
+                    {{! Card de CTA (Call to Action) para criação de nova prova. }}
+                    <a href="/professor/criar-prova?turma={{turmaId}}" class="course-card add-new-card">
+                        <div class="course-icon-large add-icon-wrapper">
+                            <span class="initials">+</span>
+                        </div>
+                        <div class="course-details">
+                            <h3 class="course-name">Adicionar Nova Prova</h3>
+                            <p class="course-period">Crie um novo gabarito para esta turma.</p>
+                        </div>
+                        <span class="course-icon-sum action-link-btn">Criar</span>
+                    </a>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+</div>
+
+{{! Rodapé Fixo de Canto a Canto. }}
+<div class="full-width-footer-bar">
+    <p class="page-footer-contact">Contate o Suporte do Site</p>
+    <p class="developer-info-bar">Você acessou como Professor(a) | Desenvolvido por Elias Manoel e Lucca Pimenta</p>
+</div>
+
+{{! ------------------------------------------------------------------------------------------------------- }}
+{{! STATUS DE IMPLEMENTAÇÃO: }}
+{{! FRONT-END (Handlebars): Completo (Interface pronta). }}
+{{! CSS: O estilo dos cards de estatísticas (stats-summary-container) e dos cards de prova (course-card) é essencial e deve ser revisado. }}
+{{! BACK-END (app.js/BD): 
+{{!    - CRÍTICO: Rota /professor/turma/:id (usando o ID da URL) precisa buscar TODOS os dados da turma no BD (nome, professor, totalAlunos, totalProvas, mediaGeral, e a lista de provas). 
+{{!    - DADOS: Todos os dados apresentados são MOCK e exigem consultas complexas de agregação (AVG, COUNT) no BD. }}
+{{! ------------------------------------------------------------------------------------------------------- }}

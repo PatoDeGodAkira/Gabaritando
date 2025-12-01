@@ -1,0 +1,45 @@
+{{! views/partials/header.handlebars - Header de Navegação Principal (Foco no Aluno/Público) }}
+{{! ------------------------------------------------------------------------------------------------------- }}
+{{! OBJETIVO: Barra de navegação superior, usada no fluxo do Aluno e em páginas de entrada. }}
+{{! ------------------------------------------------------------------------------------------------------- }}
+<header class="main-header">
+    <nav class="main-nav">
+        <ul>
+            {{! Logo e nome da aplicação. }}
+            <li class="header-logo-container">
+                <img src="/logo.png" alt="Gabaritando Logo" class="logo-img">
+                <div class="logo">GABARITANDO</div>
+            </li>
+            <li class="nav-spacer"></li> 
+            
+            {{! Links de navegação do Aluno. }}
+            <li><a href="/" class="nav-link">Home</a></li>
+            <li><a href="/Minhas_Provas" class="nav-link">Provas Disponíveis</a></li>
+            <li><a href="/provas-corrigidas" class="nav-link">Provas Corrigidas</a></li>
+            <li><a href="/aluno/notas" class="nav-link">Minhas Notas</a></li>
+
+            {{! Lógica condicional (Handlebars) para autenticação. }}
+            {{#if logado}}
+                {{! Elemento de Perfil. O link /perfil é genérico e precisa ser resolvido no app.js para /aluno/perfil ou /professor/perfil. }}
+                <li class="profile-avatar-container">
+                    <a href="/perfil" class="nav-link profile-cycle">
+                        <span class="star-icon">★</span>
+                    </a>
+                </li>
+                {{! Link de Logout. }}
+                <li class="auth-link"><a href="/login" class="nav-link">Logout</a></li>
+            {{else}}
+                {{! Link de Login para usuários deslogados. }}
+                <li class="auth-link"><a href="/login" class="nav-link">Login</a></li>
+            {{/if}}
+        </ul>
+    </nav>
+</header>
+
+{{! ------------------------------------------------------------------------------------------------------- }}
+{{! STATUS DE IMPLEMENTAÇÃO: }}
+{{! FRONT-END (Handlebars): Completo (Interface pronta). O CSS é comum, mas será revisado para responsividade. }}
+{{! BACK-END (app.js/BD): 
+{{!    - FALTA: A variável 'logado' precisa ser alimentada pelo middleware de autenticação em app.js. 
+{{!    - FALTA: Implementar as rotas de Login (/login) e Logout (/logout) para gerenciar a sessão. }}
+{{! ------------------------------------------------------------------------------------------------------- }}

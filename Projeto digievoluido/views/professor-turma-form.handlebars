@@ -1,0 +1,113 @@
+{{! views/professor-turma-form.handlebars - Formulário de Criação/Edição de Turma }}
+{{! ------------------------------------------------------------------------------------------------------- }}
+{{! OBJETIVO: Formulário unificado para criar uma nova turma ou editar uma turma existente. }}
+{{! VARIÁVEIS CONDIÇIONAIS: 'isEditing' (boolean), 'turmaNome', 'disciplina', 'anoLetivo', 'codigoAcesso'. }}
+{{! ------------------------------------------------------------------------------------------------------- }}
+
+{{> professor-header }} 
+
+<div class="content-wrapper">
+    <div class="dashboard-layout">
+        <div class="main-content-area">
+            <div class="main-content-card form-card-container">
+                
+                {{! Título Condicional (Criar ou Editar). }}
+                <h1 class="page-title">{{#if isEditing}}Editar Turma: {{turmaNome}}{{else}}Criar Nova Turma{{/if}}</h1>
+                <p class="turma-detalhe-subtitulo">
+                    Preencha os dados da turma. O código da turma é usado pelos alunos para se inscreverem.
+                </p>
+                
+                {{! O atributo 'action' do formulário deve ser definido pela rota (ex: /professor/turmas/criar ou /professor/turmas/editar/:id). }}
+                <form action="{{formAction}}" method="POST">
+                    
+                    {{! Campo escondido necessário para UPDATE no Back-end. }}
+                    {{#if isEditing}}
+                        <input type="hidden" name="turmaId" value="{{turmaId}}">
+                    {{/if}}
+                    
+                    <section class="form-section active">
+                        <h2 class="section-title">Dados da Turma</h2>
+                        
+                        <div class="form-group">
+                            <label for="nomeTurma">Nome da Turma / Classe</label>
+                            <input type="text" id="nomeTurma" name="nomeTurma" required 
+                                placeholder="Ex: 7º Ano - Turma A" value="{{turmaNome}}">
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="disciplina">Disciplina</label>
+                                <input type="text" id="disciplina" name="disciplina" required 
+                                    placeholder="Ex: Matemática" value="{{disciplina}}">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="anoLetivo">Ano Letivo</label>
+                                <input type="number" id="anoLetivo" name="anoLetivo" min="2020" max="2050" 
+                                    value="{{anoLetivo}}" required>
+                            </div>
+                        </div>
+
+                        {{! O Código de Acesso só é exibido após a criação da turma (modo edição). }}
+                        {{#if isEditing}}
+                            <div class="form-group">
+                                <label for="codigoAcesso">Código de Acesso da Turma (Compartilhe com os alunos)</label>
+                                {{! O campo é 'readonly' para evitar alteração acidental, exigindo o botão 'Gerar Novo Código'. }}
+                                <input type="text" id="codigoAcesso" name="codigoAcesso" value="{{codigoAcesso}}" readonly>
+                            </div>
+                            
+                            <div class="form-group">
+                                {{! Botão que chama a função JavaScript para gerar o código. }}
+                                <button type="button" class="btn-secondary" onclick="generateNewCode()">
+                                    <i class="fas fa-sync"></i> Gerar Novo Código
+                                </button>
+                            </div>
+                        {{/if}}
+                        
+                    </section>
+                    
+                    <div class="form-action-buttons">
+                        <a href="/professor/turmas" class="btn-secondary">Cancelar / Voltar</a>
+                        {{! Texto do botão de submissão é condicional. }}
+                        <button type="submit" class="btn-submit">
+                            {{#if isEditing}}Salvar Alterações{{else}}Criar Turma{{/if}}
+                        </button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+{{! Rodapé Fixo de Canto a Canto. }}
+<div class="full-width-footer-bar">
+    <p class="page-footer-contact">Contate o Suporte do Site</p>
+    <p class="developer-info-bar">Você acessou como Professor(a) | Desenvolvido por Elias Manoel e Lucca Pimenta</p>
+</div>
+
+{{! --------------------- FUNÇÃO JAVASCRIPT LOCAL --------------------- }}
+<script>
+    // Função simples para gerar um código alfanumérico de 6 caracteres.
+    function generateNewCode() {
+        const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+        let code = '';
+        for (let i = 0; i < 6; i++) {
+            code += chars.charAt(Math.floor(Math.random() * chars.length));
+        }
+        document.getElementById('codigoAcesso').value = code;
+        alert('Novo código gerado: ' + code + '. Lembre-se de salvar as alterações!');
+        
+        // CRÍTICO: Para persistir no BD, um campo 'hidden' adicional
+        // ou a submissão do formulário com o novo código é necessária.
+    }
+</script>
+
+{{! ------------------------------------------------------------------------------------------------------- }}
+{{! STATUS DE IMPLEMENTAÇÃO: }}
+{{! FRONT-END (Handlebars/JS): Completo (Interface e JS local para geração de código). }}
+{{! CSS: O CSS (form-group, form-row, form-card-container) precisa ser revisado/criado. }}
+{{! BACK-END (app.js/BD): 
+{{!    - CRÍTICO: Implementar as rotas POST para 'Criar Turma' e 'Editar Turma' com validação e CRUD no BD. 
+{{!    - CRÍTICO: A função 'generateNewCode()' precisa de uma integração back-end (AJAX/Fetch) para garantir que o código gerado seja único no BD antes de ser salvo. Se for feito apenas no JS, pode haver colisão. }}
+{{! ------------------------------------------------------------------------------------------------------- }}

@@ -1,0 +1,42 @@
+{{! views/partials/sidebar.handlebars - Barra Lateral de Navegação (Foco no Aluno) }}
+{{! ------------------------------------------------------------------------------------------------------- }}
+{{! OBJETIVO: Menu lateral usado no dashboard do Aluno para navegação rápida e visualização de turmas (cursos). }}
+{{! ------------------------------------------------------------------------------------------------------- }}
+<div class="sidebar">
+    {{! Área de informações básicas do usuário. }}
+    <div class="user-info">
+        <span class="user-avatar">★</span>
+        <p>Bem Vindo!</p>
+        {{! O link deve levar ao perfil do aluno, que é /aluno/perfil. }}
+        <a href="/perfil" class="sidebar-link">Perfil</a>
+    </div>
+
+    {{! Links principais de navegação para as áreas do aluno. }}
+    <ul class="sidebar-nav">
+        <li><a href="/" class="sidebar-link active">Home</a></li>
+        <li><a href="/Minhas_Provas" class="sidebar-link">Provas Disponíveis</a></li>
+        <li><a href="/provas-corrigidas" class="sidebar-link">Provas Corrigidas</a></li>
+        <li><a href="/minhas-notas" class="sidebar-link">Minhas Notas</a></li>
+    </ul>
+
+    {{! Lista dinâmica das turmas do aluno. }}
+    <div class="course-list">
+        <h3>Meus Cursos</h3>
+        {{! Handlebars Loop: Itera sobre a lista de 'cursos' que deve ser fornecida pelo app.js. }}
+        {{#each cursos}}
+        <a href="/curso/{{id}}" class="course-item">
+            <span class="course-icon">{{icone}}</span>
+            <span class="course-name">{{nome}}</span>
+        </a>
+        {{/each}}
+        {{! Link para a página de gerenciamento de turmas. }}
+        <a href="/cursos" class="course-link-all">Ver todos</a>
+    </div>
+</div>
+
+{{! ------------------------------------------------------------------------------------------------------- }}
+{{! STATUS DE IMPLEMENTAÇÃO: }}
+{{! FRONT-END (Handlebars): Completo (Interface pronta). }}
+{{! BACK-END (app.js/BD): 
+{{!    - FALTA: Em cada rota que usa a sidebar, a lista 'cursos' deve ser consultada no BD e passada para o template. Atualmente, os dados são MOCK. }}
+{{! ------------------------------------------------------------------------------------------------------- }}

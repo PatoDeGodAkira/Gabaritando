@@ -1,0 +1,112 @@
+{{! views/aluno-prova-resultado.handlebars - Resultado Detalhado da Prova }}
+
+{{> header }} 
+
+<div class="content-wrapper">
+    <div class="dashboard-layout">
+        
+        {{! Sidebar para manter a navegação }}
+        {{> sidebar }} 
+
+        {{! --------------------- CONTEÚDO PRINCIPAL --------------------- }}
+        <div class="main-content-area">
+            
+            <div class="main-content-card list-card-container">
+                
+                <h1 class="page-title">Resultado da Prova</h1>
+                <p class="turma-detalhe-subtitulo">
+                    Prova: <strong>{{provaNome}}</strong> | Disciplina: <strong>{{disciplina}}</strong>
+                </p>
+                
+                {{! --------------------- CARDS DE RESUMO DO RESULTADO --------------------- }}
+                {{! Container que exibe Acertos, Erros, Em Branco e Nota Final. }}
+                <div class="stats-summary-container">
+                    
+                    {{! Card de Acertos }}
+                    <div class="stat-card primary">
+                        <span class="stat-icon">✅</span>
+                        <p class="stat-value">{{acertos}}</p>
+                        <p class="stat-label">Acertos</p>
+                    </div>
+
+                    {{! Card de Erros }}
+                    <div class="stat-card tertiary">
+                        <span class="stat-icon">❌</span>
+                        <p class="stat-value">{{erros}}</p>
+                        <p class="stat-label">Erros</p>
+                    </div>
+                    
+                    {{! Card de Em Branco }}
+                    <div class="stat-card quaternary">
+                        <span class="stat-icon">⚪</span>
+                        <p class="stat-value">{{emBranco}}</p>
+                        <p class="stat-label">Em Branco</p>
+                    </div>
+
+                    {{! Card da Nota Final. A classe 'grade-{{statusClass}}' é usada para estilização condicional (ex: aprovado/reprovado). }}
+                    <div class="stat-card final-grade-card grade-{{statusClass}}">
+                        <span class="stat-icon">🏅</span>
+                        <p class="stat-value">{{notaFinal}} / {{valorTotal}}</p>
+                        <p class="stat-label">Nota Final ({{statusTexto}})</p>
+                    </div>
+                </div>
+
+                {{! --------------------- GABARITO CORRIGIDO (QUESTÃO POR QUESTÃO) --------------------- }}
+                <h2 class="section-title" style="margin-top: 50px;">Gabarito Corrigido</h2>
+                <p class="gabarito-info">Sua resposta em comparação com o gabarito oficial:</p>
+                
+                {{! Grid que lista os resultados detalhados (sua resposta vs. gabarito). }}
+                <div class="respostas-grid aluno-resultado-grid">
+                    
+                    {{! Loop que itera sobre o array 'correcao' enviado pelo controller. }}
+                    {{#each correcao}}
+                    {{! A classe 'item-{{this.statusClass}}' determina a cor do card (verde para acerto, vermelho para erro). }}
+                    <div class="questao-resultado-item item-{{this.statusClass}}">
+                        <span class="q-number">Q{{this.numero}}</span>
+                        <div class="q-detail">
+                            <p>Sua Resposta: <strong class="aluno-resp">{{this.suaResposta}}</strong></p>
+                            <p>Gabarito: <strong class="gabarito-resp">{{this.gabarito}}</strong></p>
+                        </div>
+                        <span class="q-status-icon">{{this.statusIcone}}</span>
+                        
+                        {{! Exibe a pontuação individual se houver. }}
+                        {{#if this.pontuacao}}
+                            <span class="q-score">({{this.pontuacao}} pts)</span>
+                        {{/if}}
+                        
+                        {{! Bloco condicional para mostrar nota em caso de questão discursiva. }}
+                        {{#if this.isDiscursiva}}
+                            <p class="discursiva-nota">Pontuação Discursiva: <strong>{{this.notaDiscursiva}}</strong></p>
+                        {{/if}}
+                    </div>
+                    {{/each}}
+
+                </div>
+                
+                <div class="form-action-buttons" style="margin-top: 40px;">
+                    <a href="/aluno/notas" class="btn-secondary">Voltar para Minhas Notas</a>
+                    {{! Função nativa para imprimir o resultado na tela. }}
+                    <button class="btn-submit" onclick="window.print()">
+                        <i class="fas fa-print"></i> Imprimir/Salvar PDF
+                    </button>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+</div>
+
+{{! Rodapé Fixo de Canto a Canto }}
+<div class="full-width-footer-bar">
+    <p class="page-footer-contact">Contate o Suporte do Site</p>
+    <p class="developer-info-bar">Você acessou como Aluno(a) | Desenvolvido por Elias Manoel e Lucca Pimenta</p>
+</div>
+
+{{! ------------------------------------------------------------------------------------------------------- }}
+{{! STATUS DE IMPLEMENTAÇÃO: }}
+{{! FRONT-END (Handlebars): Completo (Interface pronta). }}
+{{! CSS: Requer classes de layout para os cards de resumo (.stats-summary-container, .stat-card) e para o grid de resultados detalhados (.aluno-resultado-grid, .questao-resultado-item). Necessita de estilos condicionais (cores) baseados em .item-success, .item-error, .grade-aprovado, .grade-reprovado. }}
+{{! BACK-END (app.js/BD): Pendente. 
+    - CRÍTICO: Rota GET (/aluno/prova/:provaId/resultado) para buscar todos os dados de correção, notas e detalhes da prova. }}
+{{! IA/PLN: Nenhuma aplicação direta (A IA/PLN é usada na submissão/correção, não nesta tela de visualização). }}
+{{! ------------------------------------------------------------------------------------------------------- }}

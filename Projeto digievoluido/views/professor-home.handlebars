@@ -1,0 +1,383 @@
+{{! views/professor-home.handlebars - Dashboard do Professor com Gestão de Salas (Estilo Modernizado) }}
+
+{{! Definindo as variáveis de cor para fácil personalização }}
+<style>
+    :root {
+        --primary-color: #00796B; /* Verde principal (mais escuro e profissional) */
+        --secondary-color: #FFC107; /* Amarelo/Laranja de destaque */
+        --background-color: #F8F9FA; /* Fundo claro sutil */
+        --card-bg: #FFFFFF;
+        --text-color: #333333;
+        --light-text: #6C757D;
+    }
+</style>
+
+<div class="content-wrapper-full">
+    <div class="header-dashboard">
+        <h1 class="page-title">
+            <i class="fas fa-graduation-cap icon-title"></i> Bem-vindo(a), Professor(a) {{nome}}!
+        </h1>
+        <p class="subtitle-dashboard">Gerencie suas salas de aula, visualize o desempenho dos alunos e crie novos questionários.</p>
+    </div>
+
+    {{!-- BLOCO DE MENSAGENS FLASH (Erro e Sucesso) --}}
+    <div id="flash-messages">
+        {{#if errorMessage}}
+            <div class="alert alert-danger" role="alert"><i class="fas fa-exclamation-triangle"></i> {{errorMessage}}</div>
+        {{/if}}
+        {{#if successMessage}}
+            <div class="alert alert-success" role="alert"><i class="fas fa-check-circle"></i> {{successMessage}}</div>
+        {{/if}}
+    </div>
+    {{!-- FIM DO BLOCO DE MENSAGENS --}}
+
+    <div class="dashboard-grid">
+        
+        {{!-- Painel de Criação de Sala --}}
+        <div class="card card-create-room">
+            <h3 class="card-title-small"><i class="fas fa-plus-circle"></i> Criar Nova Sala</h3>
+            <p class="card-subtitle-small">Organize seus alunos em turmas para gerenciamento de provas.</p>
+            
+            <form action="/sala/criar" method="POST" class="form-sala">
+                <div class="form-field">
+                    <label for="Nome">Nome da Sala</label>
+                    <input type="text" id="nome_sala" name="nome_sala" class="form-input" placeholder="Ex: Biologia 3° Ano A" required>
+                </div>
+                <div class="form-field">
+                    <label for="Descricao">Descrição (Opcional)</label>
+                    <textarea id="descricao_sala" name="descricao_sala" class="form-input" placeholder="Breve descrição da turma ou período..."></textarea>
+                </div>
+                <button type="submit" class="btn-primary btn-full-width">
+                    <i class="fas fa-chalkboard-teacher"></i> Criar Sala Agora
+                </button>
+            </form>
+        </div>
+
+        {{!-- Painel de Listagem de Salas --}}
+        <div class="card card-room-list">
+            <h3 class="card-title-small"><i class="fas fa-clipboard-list"></i> Minhas Salas de Aula ({{salas.length}})</h3>
+            
+            {{#if hasSalas}}
+                <div class="room-list-container">
+                    {{#each salas}}
+                        <div class="room-item">
+                            <div class="room-details">
+                                <span class="room-name">{{nome}}</span>
+                                <span class="room-code">CÓDIGO: <strong class="code-highlight">{{codigo_sala}}</strong></span>
+                                <p class="room-description">{{descricao}}</p>
+                                <span class="room-date">Criada em: {{data_criacao}}</span>
+                            </div>
+                            <div class="room-actions">
+                                <a href="/sala/{{id}}/gerenciar" class="btn-secondary">
+                                    <i class="fas fa-cogs"></i> Gerenciar
+                                </a>
+                            </div>
+                        </div>
+                    {{/each}}
+                </div>
+            {{else}}
+                <div class="no-content-box">
+                    <i class="fas fa-box-open icon-no-content"></i>
+                    <p class="no-content-message">Você ainda não criou nenhuma sala de aula.</p>
+                    <p class="no-content-message-sub">Use o formulário "Criar Nova Sala" para começar a organizar suas turmas!</p>
+                </div>
+            {{/if}}
+        </div>
+
+    </div>
+</div>
+
+<div class="full-width-footer-bar">
+    <p class="page-footer-contact">Contate o Suporte do Site</p>
+    <p class="developer-info-bar">Você acessou como Aluno(a) | Desenvolvido por Elias Manoel e Lucca Pimenta</p>
+</div>
+
+<style>
+    /* Importação de Fontes (Opcional, se o layout principal não tiver uma fonte moderna) */
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+    body {
+        font-family: 'Poppins', sans-serif;
+        background-color: var(--background-color);
+        color: var(--text-color);
+    }
+    
+    /* Container Principal (Cobre o fundo verde/decorado) */
+    .content-wrapper-full {
+        padding: 40px 30px;
+        width: 100%; 
+        background-color: var(--card-bg); 
+        box-sizing: border-box;
+        min-height: 100vh;
+    }
+
+    /* Cabeçalho do Dashboard */
+    .header-dashboard {
+        margin-bottom: 40px;
+        padding-bottom: 20px;
+        border-bottom: 2px solid #eee;
+        max-width: 1140px; 
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .page-title {
+        font-size: 2.5em;
+        color: var(--primary-color);
+        margin-bottom: 5px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+    }
+    .icon-title {
+        margin-right: 15px;
+        color: var(--secondary-color);
+        font-size: 1.1em;
+    }
+    .subtitle-dashboard {
+        color: var(--light-text);
+        font-size: 1.1em;
+        margin-left: 50px; /* Alinha com o texto após o ícone */
+    }
+
+    /* Grid Principal */
+    .dashboard-grid {
+        display: grid;
+        grid-template-columns: 1fr 2fr; 
+        gap: 40px;
+        max-width: 1140px; 
+        margin: 0 auto; 
+    }
+    @media (max-width: 900px) {
+        .dashboard-grid {
+            grid-template-columns: 1fr;
+        }
+        .card-room-list {
+            order: -1;
+        }
+    }
+
+    /* Cards */
+    .card {
+        background: var(--card-bg);
+        border-radius: 12px;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08); /* Sombra mais elegante */
+        padding: 30px;
+        border-left: 5px solid var(--primary-color); /* Linha de destaque lateral */
+        transition: transform 0.3s ease;
+        height: fit-content;
+    }
+    .card:hover {
+        transform: translateY(-3px); /* Efeito de elevação sutil */
+    }
+    .card-title-small {
+        font-size: 1.3em;
+        margin-bottom: 10px;
+        color: var(--primary-color);
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+    }
+    .card-title-small i {
+        margin-right: 10px;
+        color: var(--secondary-color);
+    }
+    .card-subtitle-small {
+        color: var(--light-text);
+        margin-bottom: 25px;
+        font-size: 0.95em;
+    }
+    
+    /* Formulário e Inputs */
+    .form-sala .form-field {
+        margin-bottom: 20px;
+    }
+    .form-sala label {
+        display: block;
+        margin-bottom: 6px;
+        font-weight: 600;
+        font-size: 0.9em;
+        color: var(--text-color);
+    }
+    .form-input {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #E0E0E0;
+        border-radius: 8px;
+        box-sizing: border-box;
+        transition: border-color 0.3s;
+    }
+    .form-input:focus {
+        border-color: var(--secondary-color);
+        outline: none;
+        box-shadow: 0 0 0 2px rgba(255, 193, 7, 0.2);
+    }
+    textarea.form-input {
+        min-height: 100px;
+    }
+
+    /* Botões */
+    .btn-primary {
+        background-color: var(--primary-color);
+        color: white;
+        border: none;
+        padding: 12px 20px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background-color 0.3s ease, transform 0.1s ease;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .btn-primary:hover {
+        background-color: #004d40;
+    }
+    .btn-primary i {
+        margin-right: 8px;
+    }
+    .btn-full-width {
+        width: 100%;
+        margin-top: 15px;
+    }
+    .btn-secondary {
+        background-color: var(--secondary-color);
+        color: var(--text-color);
+        border: none;
+        padding: 8px 15px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-size: 0.9em;
+        font-weight: 600;
+        transition: background-color 0.3s ease;
+        white-space: nowrap;
+        display: flex;
+        align-items: center;
+    }
+    .btn-secondary:hover {
+        background-color: #FFD54F;
+    }
+    .btn-secondary i {
+        margin-right: 5px;
+    }
+
+
+    /* Lista de Salas */
+    .room-list-container {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+    .room-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 20px;
+        border: 1px solid #E0E0E0;
+        border-radius: 8px;
+        background-color: var(--card-bg);
+        transition: border-color 0.3s, background-color 0.3s;
+    }
+    .room-item:hover {
+        border-color: var(--primary-color);
+        background-color: #F0F5F5;
+    }
+    .room-details {
+        flex-grow: 1;
+    }
+    .room-name {
+        font-weight: 700;
+        font-size: 1.1em;
+        color: var(--primary-color);
+        display: block;
+        margin-bottom: 3px;
+    }
+    .room-code {
+        font-size: 0.8em;
+        color: var(--light-text);
+        display: block;
+        margin-top: 3px;
+    }
+    .code-highlight {
+        color: #D32F2F; /* Vermelho escuro para destaque */
+        font-weight: 700;
+        background-color: #FFEBEE;
+        padding: 2px 6px;
+        border-radius: 4px;
+    }
+    .room-description {
+        margin: 5px 0;
+        font-size: 0.9em;
+        color: var(--text-color);
+    }
+    .room-date {
+        font-size: 0.75em;
+        color: #B0BEC5;
+    }
+
+    /* Mensagens de Conteúdo Vazio */
+    .no-content-box {
+        text-align: center;
+        padding: 40px 20px;
+        background-color: #F9F9F9;
+        border: 1px dashed #DDD;
+        border-radius: 8px;
+    }
+    .icon-no-content {
+        font-size: 3em;
+        color: var(--light-text);
+        margin-bottom: 15px;
+    }
+    .no-content-message {
+        color: var(--text-color);
+        font-weight: 600;
+        margin-bottom: 5px;
+    }
+    .no-content-message-sub {
+        color: var(--light-text);
+        font-size: 0.9em;
+    }
+
+    /* Mensagens Flash */
+    .alert {
+        padding: 15px;
+        margin-bottom: 20px;
+        border-radius: 8px;
+        font-weight: bold;
+        max-width: 1140px; 
+        margin-left: auto;
+        margin-right: auto;
+        display: flex;
+        align-items: center;
+    }
+    .alert i {
+        margin-right: 10px;
+    }
+    .alert-danger {
+        color: #721c24;
+        background-color: #f8d7da;
+        border: 1px solid #f5c6cb;
+    }
+    .alert-success {
+        color: #155724;
+        background-color: #d4edda;
+        border: 1px solid #c3e6cb;
+    }
+
+</style>
+
+{{!-- SCRIPT PARA FAZER AS MENSAGENS DESAPARECEREM --}}
+<script>
+    // É necessário importar a biblioteca de ícones Font Awesome (geralmente no layout principal)
+    // Se não estiver, adicione no seu <head>: 
+    // <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const flashMessages = document.getElementById('flash-messages');
+        
+        if (flashMessages && flashMessages.children.length > 0) {
+            setTimeout(() => {
+                flashMessages.innerHTML = ''; 
+            }, 5000); // 5 segundos
+        }
+    });
+</script>

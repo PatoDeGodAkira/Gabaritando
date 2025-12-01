@@ -1,0 +1,130 @@
+{{! views/professor-perfil.handlebars - Perfil do Professor }}
+{{! ------------------------------------------------------------------------------------------------------- }}
+{{! OBJETIVO: Permitir que o professor visualize e edite seus dados pessoais e de segurança. }}
+{{! VARIÁVEIS: nomeCompleto, email, telefone, disciplina (preenchimento automático). }}
+{{! ------------------------------------------------------------------------------------------------------- }}
+
+{{> professor-header }} 
+
+<div class="content-wrapper">
+    <div class="dashboard-layout">
+        
+        {{! Necessário incluir o partial da barra lateral. }}
+        {{> professor-sidebar }} 
+
+        <div class="main-content-area">
+            
+            <div class="main-content-card form-card-container">
+                
+                <h1 class="page-title">Meu Perfil e Conta</h1>
+                <p class="turma-detalhe-subtitulo">
+                    Gerencie suas informações pessoais e credenciais de acesso.
+                </p>
+                
+                {{! --------------------- FORMULÁRIO DE EDIÇÃO DE PERFIL --------------------- }}
+                {{! Rota de atualização dos dados pessoais. }}
+                <form action="/professor/perfil/atualizar" method="POST">
+                    
+                    <section class="form-section active">
+                        <h2 class="section-title">Informações Pessoais</h2>
+                        
+                        <div class="form-group">
+                            <label for="nome">Nome Completo</label>
+                            {{! 'value' preenchido com dados do BD. }}
+                            <input type="text" id="nome" name="nome" required 
+                                placeholder="Seu Nome Completo" value="{{nomeCompleto}}">
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email">E-mail (Login)</label>
+                                <input type="email" id="email" name="email" required 
+                                    placeholder="seu@email.com" value="{{email}}">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="telefone">Telefone (Opcional)</label>
+                                <input type="text" id="telefone" name="telefone" 
+                                    placeholder="(XX) XXXXX-XXXX" value="{{telefone}}">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="disciplina">Disciplina Principal</label>
+                            <input type="text" id="disciplina" name="disciplina" required 
+                                placeholder="Ex: Matemática" value="{{disciplina}}">
+                        </div>
+                    </section>
+                    
+                    <div class="form-action-buttons">
+                        <button type="submit" class="btn-submit">
+                            Salvar Alterações
+                        </button>
+                    </div>
+                </form>
+
+                {{! --------------------- SEÇÃO DE MUDANÇA DE SENHA --------------------- }}
+                <section class="form-section security-section">
+                    <h2 class="section-title">Segurança</h2>
+                    <p>Mantenha sua conta segura. Use uma senha forte.</p>
+                    
+                    {{! Rota para a mudança de senha. Requer senha atual para validação. }}
+                    <form action="/professor/perfil/mudar-senha" method="POST">
+                        <div class="form-group">
+                            <label for="senhaAtual">Senha Atual</label>
+                            <input type="password" id="senhaAtual" name="senhaAtual" required 
+                                placeholder="Digite sua senha atual">
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="novaSenha">Nova Senha</label>
+                                <input type="password" id="novaSenha" name="novaSenha" required 
+                                    placeholder="Mínimo 8 caracteres">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="confirmaSenha">Confirmar Nova Senha</label>
+                                <input type="password" id="confirmaSenha" name="confirmaSenha" required 
+                                    placeholder="Repita a nova senha">
+                            </div>
+                        </div>
+                        
+                        <div class="form-action-buttons" style="border-top: none;">
+                            <button type="submit" class="btn-secondary danger-btn">
+                                Mudar Senha
+                            </button>
+                        </div>
+                    </form>
+                </section>
+
+                {{! --------------------- SEÇÃO DE EXCLUSÃO (Opcional, mas boa prática) --------------------- }}
+                <section class="form-section danger-zone">
+                    <h2 class="section-title danger-zone-title">Exclusão de Conta</h2>
+                    <p class="text-danger">A exclusão da conta é permanente e não pode ser desfeita.</p>
+                    {{! O botão deve chamar um modal de confirmação antes de enviar a requisição de exclusão. }}
+                    <button class="btn-danger-link" onclick="alert('Funcionalidade de exclusão de conta.')">Excluir Minha Conta</button>
+                </section>
+                
+            </div>
+            
+        </div>
+    </div>
+</div>
+
+{{! Rodapé Padrão }}
+<div class="full-width-footer-bar">
+    <p class="page-footer-contact">Contate o Suporte do Site</p>
+    <p class="developer-info-bar">Você acessou como Professor(a) | Desenvolvido por Elias Manoel e Lucca Pimenta</p>
+</div>
+
+---
+
+### Status de Implementação (Perfil do Professor)
+
+| Componente | Status | Ação Crítica |
+| :--- | :--- | :--- |
+| **Front-end (Handlebars)** | **Completo** | Interface pronta. |
+| **CSS** | **Crucial** | Necessário estilos para `security-section`, `danger-zone`, `danger-btn`, e garantir que o `professor-sidebar` esteja corretamente estilizado e funcional. |
+| **Back-end (App/BD)** | **Crítico** | A rota inicial (`/professor/perfil`) precisa consultar o BD para **preencher automaticamente** todos os campos do formulário (nome, email, etc.). |
+| **Back-end (CRUD)** | **Crítico** | Implementar as rotas POST para: **1.** `/professor/perfil/atualizar` (validar e salvar dados) e **2.** `/professor/perfil/mudar-senha` (validar senha atual, verificar confirmação e salvar o **hash** da nova senha). |
