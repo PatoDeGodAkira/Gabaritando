@@ -11,8 +11,8 @@
 
 <style>
 :root {
---primary-color-professor: #9C27B0; /* Roxo /
---secondary-color-professor: #FFC107; / Amarelo de contraste */
+--primary-color-professor: #27b039; 
+--secondary-color-professor: #00f195; / Amarelo de contraste */
 --text-color: #333333;
 --background-color: #F4F4F9;
 --header-bg: #FFFFFF;
@@ -38,11 +38,11 @@ body {
 .navbar-brand {
     font-size: 1.5em;
     font-weight: 700;
-    color: var(--primary-color-professor);
+    color: var( --primary-color-professor );
     text-decoration: none;
 }
 .navbar-brand span {
-    color: var(--secondary-color-professor);
+    color: var( --secondary-color-professor );
 }
 
 .nav-links a {
@@ -58,7 +58,7 @@ body {
     background-color: #eee;
 }
 .nav-links a.active {
-    color: var(--primary-color-professor);
+    color: var( --primary-color-professor );
 }
 
 .user-info {
@@ -68,7 +68,7 @@ body {
 }
 .user-info .username {
     font-weight: 600;
-    color: var(--primary-color-professor);
+    color: var( --primary-color-professor );
     margin-right: 15px;
 }
 .user-info .btn-logout {
@@ -114,11 +114,11 @@ body {
 
 <header>
 <nav class="navbar">
-<a href="/professor/home" class="navbar-brand">Megadi<span>gital</span></a>
+<a href="/professor/home" class="navbar-brand">Gaba<span>ritando</span></a>
 
     <div class="nav-links">
         <a href="/professor/home" class="{{#if isHome}}active{{/if}}">Home</a>
-        <a href="/Minhas_Provas" class="{{#if isProvas}}active{{/if}}">Minhas Provas</a>
+        <!--<a href="/Minhas_Provas" class="{{#if isProvas}}active{{/if}}">Minhas Provas</a> -->
         <a href="/sobre" class="{{#if isSobre}}active{{/if}}">Sobre</a>
     </div>
 

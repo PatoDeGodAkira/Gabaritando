@@ -171,30 +171,16 @@
                 {{#each questionarios}}
                     <div class="quest-aluno-item">
                         <div class="quest-aluno-details">
-                            <span class="quest-aluno-name">{{nome}}</span>
+                            <span class="quest-aluno-name">{{titulo}}</span>
                             <p class="quest-aluno-meta">Criado em: {{data_criacao_formatada}}</p>
                         </div>
                         
                         {{!-- Lógica de Status (Precisa vir do Controller) --}}
                         <div class="quest-aluno-status-action">
-                            {{#if concluido}}
-                                <span class="status-badge status-concluido">CONCLUÍDO</span>
-                                <a href="/questionario/{{id}}/minhas-notas" class="btn-action-aluno btn-results">
-                                    <i class="fas fa-chart-bar"></i> Ver Nota
-                                </a>
-                            {{else}}
-                                {{#if ativo}}
-                                    <span class="status-badge status-disponivel">DISPONÍVEL</span>
-                                    <a href="/questionario/{{id}}/iniciar" class="btn-action-aluno btn-start">
-                                        <i class="fas fa-play"></i> Iniciar Teste
-                                    </a>
-                                {{else}}
-                                    <span class="status-badge status-aguardando">AGUARDANDO ATIVAÇÃO</span>
-                                    <span class="btn-action-aluno btn-disabled">
-                                        <i class="fas fa-lock"></i> Indisponível
-                                    </span>
-                                {{/if}}
-                            {{/if}}
+                            <span class="status-badge status-disponivel">DISPONÍVEL</span>
+                            <a href="/questionario/{{id}}/iniciar" class="btn-action-aluno btn-start">
+                            <i class="fas fa-play"></i> Iniciar Teste
+                            </a>
                         </div>
                     </div>
                 {{/each}}

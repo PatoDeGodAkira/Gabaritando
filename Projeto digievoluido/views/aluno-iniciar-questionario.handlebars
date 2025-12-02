@@ -1,0 +1,182 @@
+{{! views/aluno-iniciar-questionario.handlebars - Visão para o Aluno Responder as Questões }}
+
+<style>
+:root {
+--primary-color: #00796B; /* Verde Principal /
+--secondary-color: #FFC107; / Amarelo/Laranja de Destaque /
+--success-color: #28A745; / Verde para Sucesso/Concluído /
+--info-color: #17A2B8; / Azul para Pendente/Disponível */
+--background-color: #F8F9FA;
+--card-bg: #FFFFFF;
+--text-color: #333333;
+--light-text: #6C757D;
+}
+
+.content-wrapper-aluno-quest {
+    padding: 40px 30px;
+    max-width: 900px;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+/* Header do Questionário */
+.quest-header {
+    background-color: var(--card-bg);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    margin-bottom: 40px;
+    border-bottom: 6px solid var(--primary-color);
+}
+.quest-title {
+    font-size: 2em;
+    color: var(--primary-color);
+    font-weight: 700;
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+}
+.quest-title i {
+    margin-right: 15px;
+    color: var(--secondary-color);
+}
+.quest-meta-info {
+    font-size: 1em;
+    color: var(--light-text);
+    margin-top: 10px;
+    margin-left: 50px;
+}
+
+/* Card das Questões */
+.questoes-container {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.questao-item {
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    border-left: 4px solid var(--secondary-color);
+}
+
+.questao-numero {
+    font-size: 1.1em;
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+    padding-bottom: 5px;
+    border-bottom: 1px dashed #eee;
+}
+
+.questao-texto {
+    font-size: 1.2em;
+    color: var(--text-color);
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+/* Área de Resposta */
+.resposta-label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--light-text);
+    font-size: 0.95em;
+}
+.resposta-textarea {
+    width: 100%;
+    min-height: 120px;
+    padding: 15px;
+    border: 1px solid #CCCCCC;
+    border-radius: 8px;
+    resize: vertical;
+    font-size: 1em;
+    box-sizing: border-box;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+.resposta-textarea:focus {
+    border-color: var(--info-color);
+    box-shadow: 0 0 0 3px rgba(23, 162, 184, 0.2);
+    outline: none;
+}
+
+/* Botão de Envio */
+.submit-container {
+    padding-top: 40px;
+    text-align: right;
+}
+.btn-submit-quest {
+    background-color: var(--success-color);
+    color: white;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1em;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s;
+}
+.btn-submit-quest:hover {
+    background-color: #218838;
+    transform: translateY(-1px);
+}
+.btn-submit-quest i {
+    margin-left: 10px;
+}
+
+
+</style>
+
+<div class="content-wrapper-aluno-quest">
+
+{{!-- O formulário deve enviar as respostas para o endpoint de conclusão do questionário --}}
+<form action="/questionario/{{questionario.id}}/finalizar" method="POST">
+
+    <div class="quest-header">
+        <h1 class="quest-title">
+            <i class="fas fa-file-signature"></i> Respondendo: {{questionario.nome}}
+        </h1>
+        <p class="quest-meta-info">Sala de Aula: {{questionario.sala_nome}}</p>
+        <p class="quest-meta-info">Professor(a): {{questionario.professor_nome}}</p>
+    </div>
+
+    <div class="questoes-container">
+        {{#each questoes}}
+            <div class="questao-item">
+                {{!-- Aqui, 'numero' e 'texto' são esperados do seu contexto do Handlebars --}}
+                <div class="questao-numero">Questão {{numero}}</div>
+                <p class="questao-texto">{{texto}}</p>
+                
+                {{!-- Campo de Resposta --}}
+                <div>
+                    <label for="resposta-{{id}}" class="resposta-label">Sua Resposta (Dissertativa):</label>
+                    {{!-- O atributo 'name' é crucial. Deve ser formatado como 'resposta[id_da_questao]' para facilitar o processamento no backend --}}
+                    <textarea 
+                        id="resposta-{{id}}" 
+                        name="respostas[{{id}}]" 
+                        class="resposta-textarea" 
+                        placeholder="Escreva sua resposta aqui..." 
+                        required></textarea>
+                </div>
+            </div>
+        {{/each}}
+    </div>
+
+    <div class="submit-container">
+        <button type="submit" class="btn-submit-quest">
+            Finalizar e Enviar Teste <i class="fas fa-paper-plane"></i>
+        </button>
+    </div>
+
+</form>
+
+
+</div>
+
+<div class="full-width-footer-bar">
+<p class="page-footer-contact">Contate o Suporte do Site</p>
+<p class="developer-info-bar">Você acessou como Aluno(a) | Desenvolvido por Elias Manoel e Lucca Pimenta</p>
+</div>

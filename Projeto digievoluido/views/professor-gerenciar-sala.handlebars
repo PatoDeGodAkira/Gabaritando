@@ -217,13 +217,9 @@
                     {{#each questionarios}}
                         <div class="questionario-item">
                             <div class="quest-details">
-                                <span class="quest-name">{{nome}}</span>
+                                <span class="quest-name">{{titulo}}</span>
                                 <span class="quest-date">Criado em: {{data_criacao_formatada}} | Status: 
-                                    {{#if ativo}}
-                                        <span style="color: green; font-weight: bold;">ATIVO</span>
-                                    {{else}}
-                                        <span style="color: var(--danger-color); font-weight: bold;">INATIVO</span>
-                                    {{/if}}
+                                        <span style="color: green; font-weight: bold;" class="status-ativo-forced">ATIVO</span>
                                 </span>
                             </div>
                             <div class="quest-actions">

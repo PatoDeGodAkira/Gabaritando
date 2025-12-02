@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{pageTitle}} | Plataforma de Questionários</title>
+
+<!-- Link para seu arquivo de estilos principal -->
+<link rel="stylesheet" href="/css/styles.css"> 
+
+<!-- Link para a folha de estilos específica do Aluno (se houver) -->
+<link rel="stylesheet" href="/css/aluno.css">
+
+<!-- Ícones Font Awesome (opcional, se estiver usando) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<style>
+    /* Estilos básicos para o layout, assumindo Tailwind ou CSS moderno */
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        background-color: #f4f7f6;
+        color: #333;
+    }
+
+    .layout-container {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+    }
+
+    /* HEADER */
+    .header {
+        background-color: #007bff; /* Azul primário */
+        color: white;
+        padding: 15px 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .header h1 a {
+        color: white;
+        text-decoration: none;
+        font-size: 1.5rem;
+    }
+
+    .user-info {
+        display: flex;
+        align-items: center;
+    }
+
+    .user-info span {
+        margin-right: 20px;
+        font-weight: 500;
+    }
+
+    .user-info a {
+        color: #ffc107; /* Amarelo/Destaque */
+        text-decoration: none;
+        padding: 5px 10px;
+        border: 1px solid #ffc107;
+        border-radius: 4px;
+        transition: background-color 0.2s;
+    }
+
+    .user-info a:hover {
+        background-color: #ffc107;
+        color: #007bff;
+    }
+
+    /* MAIN CONTENT */
+    .main-content {
+        flex-grow: 1;
+        padding: 20px;
+    }
+
+    /* FLASH MESSAGES */
+    .alert {
+        padding: 10px 20px;
+        margin-bottom: 15px;
+        border-radius: 5px;
+        font-weight: bold;
+    }
+
+    .alert-success {
+        background-color: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+    }
+
+    .alert-danger {
+        background-color: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+    }
+</style>
+
+
+</head>
+<body>
+<div class="layout-container">
+<!-- Cabeçalho / Navegação do Aluno -->
+<header class="header">
+<h1><a href="/aluno/home">Plataforma de Questionários (Aluno)</a></h1>
+<div class="user-info">
+<span>Olá, {{username}}!</span>
+<a href="/logout">Sair <i class="fas fa-sign-out-alt"></i></a>
+</div>
+</header>
+
+    <!-- Conteúdo Principal -->
+    <main class="main-content">
+        
+        <!-- Exibe mensagens de sucesso/erro (Flash Messages) -->
+        {{#if successMessage}}
+            <div class="alert alert-success">{{successMessage}}</div>
+        {{/if}}
+        
+        {{#if errorMessage}}
+            <div class="alert alert-danger">{{errorMessage}}</div>
+        {{/if}}
+
+        <!-- O corpo da view específica (ex: aluno-home, aluno-iniciar-questionario) é injetado aqui -->
+        {{{body}}}
+    </main>
+
+    <!-- Rodapé (Opcional, mas boa prática) -->
+    <!-- <footer>
+        <p>&copy; 2024 Plataforma de Questionários. Todos os direitos reservados.</p>
+    </footer> -->
+</div>
+
+
+</body>
+</html>

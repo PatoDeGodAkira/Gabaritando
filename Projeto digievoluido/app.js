@@ -6,6 +6,9 @@ import session from 'express-session';
 import { fileURLToPath } from 'url';
 import { dirname } from 'path';
 
+// IMPORTAÇÃO CORRIGIDA: Importa os helpers personalizados
+import helpers from './config/handlebars-helpers.js';
+
 // --- Variáveis de Ambiente ES6 (necessário para __dirname) ---
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -22,7 +25,9 @@ const PORT = process.env.PORT || 3000;
 app.engine('handlebars', engine({
     defaultLayout: 'main',
     layoutsDir: path.join(__dirname, 'views', 'layouts'),
-    partialsDir: path.join(__dirname, 'views', 'partials')
+    partialsDir: path.join(__dirname, 'views', 'partials'),
+    // REGISTRO OBRIGATÓRIO DOS HELPERS AQUI
+    helpers: helpers 
 }));
 app.set('view engine', 'handlebars');
 app.set('views', path.join(__dirname, 'views'));

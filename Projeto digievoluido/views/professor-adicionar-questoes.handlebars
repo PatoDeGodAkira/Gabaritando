@@ -6,8 +6,8 @@
 @import url('https://www.google.com/search?q=https://fonts.googleapis.com/css2%3Ffamily%3DPoppins:wght%40400%3B600%3B700%26display%3Dswap');
 
 :root {
---primary-color-professor: #9C27B0; /* Roxo /
---secondary-color-professor: #FFC107; / Amarelo de contraste */
+--primary-color-professor: #9C27B0; /* Roxo */
+--secondary-color-professor: #FFC107; /* Amarelo de contraste */
 --success-color: #28A745;
 --danger-color: #DC3545;
 --background-color: #F8F9FA;
@@ -247,16 +247,16 @@ border: 1px solid #c3e6cb;
 <div class="content-wrapper">
 
 <div class="page-header">
-    <h1 class="page-title-main">Adicionar Questões</h1>
-    <p class="page-subtitle">Questionário: <strong>{{questionarioTitulo}}</strong></p>
+    <h1 class="page-title-main">Adicionar Questões</h1>
+    <p class="page-subtitle">Questionário: <strong>{{questionarioTitulo}}</strong></p>
 </div>
 
 {{!-- BLOCO DE MENSAGENS FLASH (Erro e Sucesso) --}}
 {{#if errorMessage}}
-    <div class="alert alert-danger" role="alert"><i class="fas fa-exclamation-triangle"></i> {{errorMessage}}</div>
+    <div class="alert alert-danger" role="alert"><i class="fas fa-exclamation-triangle"></i> {{errorMessage}}</div>
 {{/if}}
 {{#if successMessage}}
-    <div class="alert alert-success" role="alert"><i class="fas fa-check-circle"></i> {{successMessage}}</div>
+    <div class="alert alert-success" role="alert"><i class="fas fa-check-circle"></i> {{successMessage}}</div>
 {{/if}}
 {{!-- FIM DO BLOCO DE MENSAGENS --}}
 
@@ -264,95 +264,99 @@ border: 1px solid #c3e6cb;
 {{!-- CARD DE ADIÇÃO DE NOVA QUESTÃO --}}
 {{!-- ======================================================= --}}
 <div class="card-form">
-    <h3><i class="fas fa-plus-square"></i> Adicionar Nova Questão de Múltipla Escolha</h3>
-    
-    <form action="/questionario/{{questionarioId}}/adicionar-questao" method="POST">
-        
-        <div class="input-group">
-            <div class="form-field">
-                <label for="texto">Texto da Questão</label>
-                <textarea id="texto" name="texto" placeholder="Digite o enunciado completo da questão." required></textarea>
-            </div>
-            <div class="form-field input-group-pontuacao">
-                <label for="pontuacao">Pontuação (Valor)</label>
-                <input type="number" step="0.01" id="pontuacao" name="pontuacao" value="1.00" min="0.1" required class="form-input">
-            </div>
-        </div>
+    <h3><i class="fas fa-plus-square"></i> Adicionar Nova Questão de Múltipla Escolha</h3>
+    
+    <form action="/questionario/{{questionarioId}}/adicionar-questao" method="POST">
+        
+        <div class="input-group">
+            <div class="form-field">
+                <label for="texto">Texto da Questão</label>
+                <textarea id="texto" name="texto" placeholder="Digite o enunciado completo da questão." required></textarea>
+            </div>
+            <div class="form-field input-group-pontuacao">
+                <label for="pontuacao">Pontuação (Valor)</label>
+                <input type="number" step="0.01" id="pontuacao" name="pontuacao" value="1.00" min="0.1" required class="form-input">
+            </div>
+        </div>
 
-        <div class="form-field opcoes-group">
-            <label>Opções de Resposta (Selecione a correta)</label>
-            
-            {{!-- Opção 1 --}}
-            <div class="opcao-item">
-                <input type="radio" id="radio-opcao1" name="correta" value="opcao1" required>
-                <label for="radio-opcao1" class="correta-label">CORRETA:</label>
-                <input type="text" name="opcao1" placeholder="Opção A (Resposta Correta)" required class="form-input">
-            </div>
+        <div class="form-field opcoes-group">
+            <label>Opções de Resposta (Selecione a correta)</label>
+            
+            {{!-- Opção 1 --}}
+            <div class="opcao-item">
+                <input type="radio" id="radio-opcao1" name="correta" value="opcao1" required>
+                <label for="radio-opcao1" class="correta-label">CORRETA:</label>
+                <input type="text" name="opcao1" placeholder="Opção A (Resposta Correta)" required class="form-input">
+            </div>
 
-            {{!-- Opção 2 --}}
-            <div class="opcao-item">
-                <input type="radio" id="radio-opcao2" name="correta" value="opcao2">
-                <label for="radio-opcao2">Opção 2:</label>
-                <input type="text" name="opcao2" placeholder="Opção B" required class="form-input">
-            </div>
+            {{!-- Opção 2 --}}
+            <div class="opcao-item">
+                <input type="radio" id="radio-opcao2" name="correta" value="opcao2">
+                <label for="radio-opcao2">Opção 2:</label>
+                <input type="text" name="opcao2" placeholder="Opção B" required class="form-input">
+            </div>
 
-            {{!-- Opção 3 --}}
-            <div class="opcao-item">
-                <input type="radio" id="radio-opcao3" name="correta" value="opcao3">
-                <label for="radio-opcao3">Opção 3:</label>
-                <input type="text" name="opcao3" placeholder="Opção C" required class="form-input">
-            </div>
+            {{!-- Opção 3 --}}
+            <div class="opcao-item">
+                <input type="radio" id="radio-opcao3" name="correta" value="opcao3">
+                <label for="radio-opcao3">Opção 3:</label>
+                <input type="text" name="opcao3" placeholder="Opção C" required class="form-input">
+            </div>
 
-            {{!-- Opção 4 --}}
-            <div class="opcao-item">
-                <input type="radio" id="radio-opcao4" name="correta" value="opcao4">
-                <label for="radio-opcao4">Opção 4:</label>
-                <input type="text" name="opcao4" placeholder="Opção D" required class="form-input">
-            </div>
+            {{!-- Opção 4 --}}
+            <div class="opcao-item">
+                <input type="radio" id="radio-opcao4" name="correta" value="opcao4">
+                <label for="radio-opcao4">Opção 4:</label>
+                <input type="text" name="opcao4" placeholder="Opção D" required class="form-input">
+            </div>
 
-        </div>
+        </div>
 
-        <div class="form-actions" style="justify-content: flex-end;">
-            <button type="submit" class="btn-primary">
-                <i class="fas fa-save"></i> Salvar Questão e Adicionar Próxima
-            </button>
-        </div>
-    </form>
+        <div class="form-actions" style="justify-content: flex-end;">
+            <button type="submit" class="btn-primary">
+                <i class="fas fa-save"></i> Salvar Questão e Adicionar Próxima
+            </button>
+        </div>
+    </form>
 </div>
 
 {{!-- ======================================================= --}}
 {{!-- CARD DE LISTAGEM DE QUESTÕES JÁ CADASTRADAS --}}
 {{!-- ======================================================= --}}
 <div class="card-list listagem-questoes">
-    <h3><i class="fas fa-tasks"></i> Questões Cadastradas ({{questoes.length}} no total)</h3>
-    
-    {{#if questoes}}
-        {{#each questoes}}
-            <div class="questao-item">
-                <div class="questao-header">
-                    <span class="questao-numero">Questão #{{ordem}}</span>
-                    <span class="questao-pontuacao">Vale {{pontuacao}} pontos</span>
-                </div>
-                <p class="questao-texto">{{texto}}</p>
-                <div style="font-size: 0.9em; color: var(--light-text); margin-top: 10px;">
-                    {{numOpcoes}} opções cadastradas (Necessário 4 para ser válida).
-                </div>
-            </div>
-        {{/each}}
-    {{else}}
-        <div class="no-questoes">Nenhuma questão foi adicionada a este questionário ainda.</div>
-    {{/if}}
-    
-    <div class="form-actions" style="margin-top: 20px;">
-        <a href="/sala/{{salaId}}/gerenciar" class="btn-back">
-            <i class="fas fa-arrow-left"></i> Voltar para Gerenciamento da Sala
-        </a>
-        {{#if questoes}}
-            <button class="btn-primary" style="background-color: var(--success-color);">
-                <i class="fas fa-bullhorn"></i> Publicar Questionário (Próxima Fase)
-            </button>
-        {{/if}}
-    </div>
+    <h3><i class="fas fa-tasks"></i> Questões Cadastradas ({{questoes.length}} no total)</h3>
+    
+    {{#if questoes}}
+        {{#each questoes}}
+            <div class="questao-item">
+                <div class="questao-header">
+                    <span class="questao-numero">Questão #{{ordem}}</span>
+                    <span class="questao-pontuacao">Vale {{pontuacao}} pontos</span>
+                </div>
+                <p class="questao-texto">{{texto}}</p>
+                <div style="font-size: 0.9em; color: var(--light-text); margin-top: 10px;">
+                    {{numOpcoes}} opções cadastradas (Necessário 4 para ser válida).
+                </div>
+            </div>
+        {{/each}}
+    {{else}}
+        <div class="no-questoes">Nenhuma questão foi adicionada a este questionário ainda.</div>
+    {{/if}}
+    
+    <div class="form-actions" style="margin-top: 20px;">
+        <a href="/sala/{{salaId}}/gerenciar" class="btn-back">
+            <i class="fas fa-arrow-left"></i> Voltar para Gerenciamento da Sala
+        </a>
+        
+        {{!-- 🔑 MODIFICADO: Transforma o botão em um formulário POST para publicar --}}
+        {{#if questoes}}
+        <form action="/questionario/{{questionarioId}}/publicar" method="POST" style="display: inline-block;">
+            <button type="submit" class="btn-primary" style="background-color: var(--success-color);">
+                <i class="fas fa-bullhorn"></i> Publicar Questionário (Próxima Fase)
+            </button>
+        </form>
+        {{/if}}
+    </div>
 
 </div>
 
